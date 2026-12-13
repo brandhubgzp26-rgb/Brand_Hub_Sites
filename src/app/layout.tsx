@@ -23,7 +23,8 @@ export const metadata: Metadata = {
     "Brand Hub is a trusted men's clothing store in Ghazipur, Uttar Pradesh. Shop quality shirts, T-shirts, jeans, trousers, ethnic wear and men's fashion accessories at competitive prices.",
   keywords: [
     "Men's Clothing Store", "Men's Fashion Ghazipur", "Men's Wear Supplier", "Shirts", "T-Shirts", "Jeans", "Trousers", "Ethnic Wear", "Men's Accessories",
-    "Clothing Shop in Ghazipur", "Men's Clothing Supplier in Ghazipur", "Casual Wear", "Formal Wear", "Wholesale Men's Clothing", "Trusted Clothing Brand", "Fashion Store in Uttar Pradesh",
+    "Clothing Shop in Ghazipur", "Best Clothing Store in Ghazipur", "Fashion Store in Ghazipur", "Garment Shop in Ghazipur", "Clothes Shop Near Me",
+    "Men's Clothing Supplier in Ghazipur", "Casual Wear", "Formal Wear", "Wholesale Men's Clothing", "Trusted Clothing Brand", "Fashion Store in Uttar Pradesh",
     "Affordable Men's Clothing", "Branded Men's Clothing", "Quality Men's Wear", "Retail Clothing Store", "Brand Hub",
   ],
   authors: [{ name: "Brand Hub" }],

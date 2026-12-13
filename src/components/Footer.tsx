@@ -165,12 +165,12 @@ export default function Footer() {
                 Send Inquiry
               </Link>
               <a
-                href="https://gem.gov.in/landing/gem_seller_id/"
+                href="https://www.google.com/maps/place/Brandhub/@25.5833081,83.583973,17z/data=!3m1!4b1!4m6!3m5!1s0x3991ff1a3e92f0ef:0xe84c670e713fe4cd!8m2!3d25.5833081!4d83.583973!16s%2Fg%2F11t9qnvk4g?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 border border-white/10 px-4 py-2 rounded text-xs font-semibold text-white hover:bg-white/5 transition-colors"
               >
-                GeM Portal <ExternalLink size={12} />
+                Get Directions📍 <ExternalLink size={12} />
               </a>
             </div>
           </div>

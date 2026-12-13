@@ -90,7 +90,7 @@ export default function ContactPage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="location-title" className="text-xl font-bold text-primary">Our Location</h2>
             <a
-              href="https://maps.app.goo.gl/17PjAvdCuidsZg3i9"
+              href="https://www.google.com/maps/place/Brandhub/@25.5833081,83.583973,17z/data=!3m1!4b1!4m6!3m5!1s0x3991ff1a3e92f0ef:0xe84c670e713fe4cd!8m2!3d25.5833081!4d83.583973!16s%2Fg%2F11t9qnvk4g?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-dark"
@@ -100,11 +100,11 @@ export default function ContactPage() {
           </div>
           <div className="aspect-[4/3] overflow-hidden border border-gray-200 shadow-sm sm:aspect-[16/7]">
             <iframe
-              src="https://www.google.com/maps?q=Laal%20Darwaza%2C%20Barbarahana%2C%20Ghazipur%2C%20Uttar%20Pradesh%20233001&z=14&output=embed"
+              src="https://www.google.com/maps?q=25.5833081%2C83.583973&z=17&output=embed"
               className="h-full w-full border-0"
               allowFullScreen
               loading="lazy"
-              title="Laal Darwaza, Barbarahana, Ghazipur location map"
+              title="Brandhub, Ghazipur location map"
             />
           </div>
         </section>

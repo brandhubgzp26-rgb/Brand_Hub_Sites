@@ -203,8 +203,8 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="relative h-72 overflow-hidden sm:h-88">
-            <Image src="/images/3.jpg" alt={`${companyInfo.name} men's clothing collection`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <Image src="/images/brand-hub-storefront.png" alt="Brand Hub storefront in Ghazipur" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             <div className="absolute bottom-0 right-0 bg-white/95 px-6 py-4 text-right shadow-lg">
               <span className="block text-2xl font-extrabold text-accent">Better Style</span>
               <span className="text-sm font-bold text-primary">Greater Confidence</span>
@@ -247,7 +247,7 @@ export default async function HomePage() {
                     alt={cat.name}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-contain"
+                    className="object-cover scale-125"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-6 left-6 right-6">
@@ -705,7 +705,7 @@ export default async function HomePage() {
             <div className="inline-flex items-center justify-center gap-3 mb-4">
               <div className="w-10 h-0.5 bg-primary" />
               <span className="text-primary font-bold text-sm uppercase tracking-[0.2em]">
-                GeM Portal Verified
+                 Portal Verified
               </span>
             </div>
             <h2 className="text-4xl font-extrabold text-gray-900 mb-4">

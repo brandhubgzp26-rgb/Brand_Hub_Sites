@@ -1,15 +1,15 @@
 export const companyInfo = {
   name: "Brand Hub",
   fullName: "Brand Hub",
-  tagline: "Powering Home & Office Solutions with Quality and Innovation",
-  established: 2026,
-  ceo: "Rajendra Singh Kushwaha",
+  tagline: "Style That Speaks. Fashion for Every Occasion.",
+  established: 2016,
+  ceo: "Faizam ",
   employees: "11 to 25",
-  experience: "1+",
-  clients: "120+",
-  projects: "110+",
-  rating: 4.0,
-  totalReviews: 12,
+  experience: "10+",
+  clients: "2000",
+  projects: "5000+",
+  rating: 4.5,
+  totalReviews: 1200,
   
   contact: {
     email: "fa570040@gmail.com",
@@ -58,7 +58,7 @@ export const companyInfo = {
   
   certifications: [
     "ISO Quality Standards",
-    "Gem Portal TrustSEAL Verified",
+    "Portal TrustSEAL Verified",
     "MSME Certificate",
     "GST Registered",
   ],
