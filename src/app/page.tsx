@@ -161,11 +161,11 @@ export default async function HomePage() {
                     <Star size={16} className="text-gray-300" />
                   </div>
                   <span className="text-gray-900 text-sm font-bold">
-                    4.0 on GeM Portal
+                    4.0 on Social Portal
                   </span>
                 </a>
                 <div className="text-gray-900 text-sm font-bold flex items-center gap-1">
-                  <Factory size={14} /> Since 2026
+                  <Factory size={14} /> Since 2016
                 </div>
               </div>
             </div>
