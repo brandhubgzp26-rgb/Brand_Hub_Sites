@@ -20,7 +20,7 @@ const navLinks = [
   { label: "Catalogue", href: "/catalogue" },
   { label: "Certificates", href: "/certificates" },
   { label: "Brands We Deal In", href: "/brand" },
-  { label: "Sub-Dealer", href: "/subdealer" },
+  { label: "ReelVerse", href: "/reelverse" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];
@@ -54,27 +54,19 @@ export default function Navbar() {
           <div className="flex items-center gap-3 sm:gap-4 flex-nowrap overflow-x-auto whitespace-nowrap scrollbar-none min-w-0">
             <span className="flex items-center gap-1 shrink-0">
               <MapPin size={14} />
-              Tirumalagiri, Hyderabad, Telangana
+              Ghazipur, Uttar Pradesh
             </span>
-            <span className="flex">
-              <a href={`tel:${companyInfo.contact.phoneHref}`} className="flex items-center gap-1 hover:text-accent transition-colors shrink-0">
+            <a href={`tel:${companyInfo.contact.phoneHref}`} className="flex items-center gap-1 hover:text-accent transition-colors shrink-0">
               <Phone size={14} />
               {companyInfo.contact.phone1}
-              
             </a>
-            {" "}/{" "}
-            <a href={`tel:${companyInfo.contact.phoneHref}`} className="flex items-center gap-1 hover:text-accent transition-colors shrink-0">
-              
-              {companyInfo.contact.phone2}
-            </a>
-            </span>
             <a href={`mailto:${companyInfo.contact.email}`} className="hidden sm:flex items-center gap-1 hover:text-accent transition-colors shrink-0">
               <Mail size={14} />
               {companyInfo.contact.email}
             </a>
           </div>
           <div className="hidden sm:flex items-center gap-3 shrink-0">
-            {["facebook", "instagram", "indiamart"].map((s) => (
+            {["facebook", "instagram", "youtube"].map((s) => (
               <a key={s} href={companyInfo.social[s as keyof typeof companyInfo.social]} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" aria-label={s}>
                 <SocialIcon name={s} />
               </a>
@@ -90,10 +82,10 @@ export default function Navbar() {
       
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2 shrink-0">
-        <Image src="/Logo.png" alt={companyInfo.name} width={96} height={52} className="h-13 w-24 object-contain" priority />
+        <Image src="/brand-hub-logo.png" alt={companyInfo.name} width={64} height={64} className="h-12 w-12 object-contain" priority />
         <span className="flex flex-col text-xl font-extrabold leading-[0.95] tracking-tight">
-          <span className="text-gray-700">Meera</span>
-          <span className="text-accent">Enterprises</span>
+          <span className="text-gray-900">Brand</span>
+          <span className="text-accent">Hub</span>
         </span>
       </Link>
 
@@ -106,9 +98,9 @@ export default function Navbar() {
               autoFocus
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search furniture, appliances, fans..."
+              placeholder="Search men's clothing..."
               className="min-w-0 flex-1 bg-transparent text-sm font-medium text-gray-800 outline-none placeholder:text-gray-400"
-              aria-label="Search products"
+              aria-label="Search men's clothing"
             />
             <button type="button" onClick={() => { setSearchOpen(false); setSearchQuery(""); }} className="ml-3 rounded-full p-1.5 text-gray-400 transition hover:bg-gray-200 hover:text-gray-700" aria-label="Close search">
               <X size={18} />
@@ -173,7 +165,7 @@ export default function Navbar() {
           type="button"
           onClick={() => { setSearchOpen((open) => !open); setMobileOpen(false); }}
           className="hidden h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:border-accent hover:text-accent md:flex"
-          aria-label={searchOpen ? "Close search" : "Search products"}
+          aria-label={searchOpen ? "Close search" : "Search men's clothing"}
         >
           {searchOpen ? <X size={20} /> : <Search size={20} />}
         </button>
@@ -199,7 +191,7 @@ export default function Navbar() {
     <div className="lg:hidden bg-white border-b border-gray-100 shadow-xl px-4 py-6 space-y-2 animate-in slide-in-from-top-4">
       <div className="mb-4 flex items-center rounded-full border border-gray-200 bg-gray-50 px-4 py-3 focus-within:border-accent">
         <Search size={18} className="mr-3 text-gray-400" />
-        <input value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Search products..." className="min-w-0 flex-1 bg-transparent text-sm outline-none" aria-label="Search products" />
+        <input value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Search men's clothing..." className="min-w-0 flex-1 bg-transparent text-sm outline-none" aria-label="Search men's clothing" />
       </div>
       {navLinks.map((link) => (
         <div key={link.label}>

@@ -1,6 +1,6 @@
 export const companyInfo = {
-  name: "Meera Enterprises",
-  fullName: "Meera Enterprises",
+  name: "Brand Hub",
+  fullName: "Brand Hub",
   tagline: "Powering Home & Office Solutions with Quality and Innovation",
   established: 2026,
   ceo: "Rajendra Singh Kushwaha",
@@ -12,47 +12,47 @@ export const companyInfo = {
   totalReviews: 12,
   
   contact: {
-    email: "rajendrakushwaha366@gmail.com",
-    phone1: "+91 90300 48871",
-    phone2: "+91 72660 48871",
-    phoneHref: "+919030048871",
-    whatsapp: "919030048871",
+    email: "fa570040@gmail.com",
+    phone1: "+91 6394421220",
+    phone2: "",
+    phoneHref: "+916394421220",
+    whatsapp: "916394421220",
     website: "",
   },
   
   addresses: [
     {
       label: "Head Office",
-      address: "Building No./Flat No.: 225/8, Floor No.: 2, 225 Road, Street-Patna Road, Nearby Landmark: Best Tea Point, Tirumalagiri, Secunderabad, Hyderabad, Telangana, PIN-Code-(500015)",
+      address: "Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh 233001",
     },
   ],
   
   social: {
-    facebook: "",
+    facebook: "https://www.facebook.com/badframes.official",
     twitter: "#",
     linkedin: "#",
-    youtube: "#",
-    instagram: "",
+    youtube: "https://www.youtube.com/@badframes",
+    instagram: "https://www.instagram.com/brandhub_gzp/",
     indiamart: "",
   },
   
   about: {
-    short: "Meera Enterprises offers quality furniture, home appliances, fans, lighting, and more from trusted brands at the best prices, with reliable service.",
-    mission: "Our Mission is to make every home and workplace feel better, brighter, and more comfortable by bringing quality products, trusted brands, honest value, and heartfelt service to every customer we serve.",
-    vision: "Our Vision is to become a trusted name in every home and workplace by making quality, comfort, and style accessible to everyone—while building lasting relationships through trust, value, and exceptional service.",
-    description: "Meera Enterprises is a trusted destination for quality furniture, chairs, tables, home appliances, fans, lighting, and more. We offer genuine products from trusted brands at competitive prices, backed by reliable service and customer-focused solutions.",
+    short: "Brand Hub offers a wide range of men's clothing, including stylish shirts, T-shirts, jeans, trousers, ethnic wear, and fashion essentials from trusted brands at competitive prices, with quality products and reliable service.",
+    mission: "Our Mission is to make men's fashion accessible by offering quality clothing, trusted brands, honest value, and reliable service for every customer.",
+    vision: "Our Vision is to become a trusted men's fashion destination in Ghazipur and across Uttar Pradesh by delivering style, comfort, quality, and exceptional service.",
+    description: "Brand Hub is a trusted destination for men's clothing, including shirts, T-shirts, jeans, trousers, ethnic wear, and men's accessories. We offer genuine products from trusted brands at competitive prices, backed by reliable service.",
   },
   
   specializations: [
-  "Furniture & Office Furniture",
-  "Chairs & Seating Solutions",
-  "Tables & Workstations",
-  "Home Appliances",
-  "Fans & Ventilation",
-  "Lighting Solutions",
-  "Trusted-Brand Products",
-  "Bulk & Commercial Supply",
-  "Customized Product Solutions",
+  "Men's Casual Clothing",
+  "Men's Formal Clothing",
+  "Shirts, T-Shirts & Tops",
+  "Jeans & Trousers",
+  "Ethnic & Festive Wear",
+  "Men's Accessories",
+  "Trusted Fashion Brands",
+  "Retail & Wholesale Supply",
+  "Size & Style Assistance",
   "Reliable Delivery & Customer Support"
   ],
   
@@ -64,7 +64,7 @@ export const companyInfo = {
   ],
   
   whyChooseUs: [
-    { title: "Wide Product Range", description: "Furniture, office essentials, appliances, fans, lighting and more.", icon: "shield" },
+    { title: "Wide Product Range", description: "Shirts, T-shirts, jeans, trousers, ethnic wear and men's accessories.", icon: "shield" },
     { title: "Trusted Brands", description: "We offer genuine products from trusted brands.", icon: "clock" },
     { title: "Competitive Prices", description: "Great value and special offers with reliable service.", icon: "tag" },
     { title: "Expert Support", description: "Friendly guidance to help you choose the right solution.", icon: "users" },
@@ -80,9 +80,9 @@ export const companyInfo = {
   ],
   
   statsItems: [
-    { value: "1+", label: "Years Experience" },
-    { value: "120+", label: "Happy Clients" },
+    { value: "10+", label: "Years Experience" },
+    { value: "50000+", label: "Happy Clients" },
     { value: "110+", label: "Projects Completed" },
-    { value: "50+", label: "Years Product Life" },
+    { value: "2+", label: "Years Product Life" },
   ],
 };

@@ -4,8 +4,8 @@ import { ArrowUpRight, Award, CheckCircle, FileText } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Certificates - Meera Enterprises",
-  description: "View Meera Enterprises' business profile credentials, quality standards, and certificate documents.",
+  title: "Certificates - Brand Hub",
+  description: "View Brand Hub's business profile credentials, quality standards, and certificate documents.",
 };
 
 export const dynamic = "force-dynamic";
@@ -31,13 +31,13 @@ export default async function InfrastructurePage() {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Business profile</p>
             <h2 id="business-profile-title" className="mt-2 text-2xl font-extrabold text-primary">{companyInfo.name}</h2>
             <p className="mt-2 text-sm leading-6 text-gray-600">
-              {companyInfo.name} was established with a simple vision: to bring <strong className="font-semibold text-gray-800">quality, comfort and style</strong> to every home and workplace. Based in <strong className="font-semibold text-gray-800">Tirumalagiri, Secunderabad, Hyderabad, Telangana</strong>, we deal in a wide range of products including <strong className="font-semibold text-gray-800">furniture, chairs, tables, home appliances, fans, lighting and more</strong>. We are committed to providing genuine products from trusted brands at competitive prices, backed by reliable service and customer satisfaction.
+              {companyInfo.name} is a men's fashion destination based in <strong className="font-semibold text-gray-800">Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh</strong>. We offer <strong className="font-semibold text-gray-800">shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories</strong> at competitive prices, with quality products and reliable service.
             </p>
             <dl className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Established</dt><dd className="font-semibold text-gray-900">2026</dd></div>
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Experience</dt><dd className="font-semibold text-gray-900">1 Years</dd></div>
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Location</dt><dd className="max-w-[65%] text-right font-semibold text-gray-900">Tirumalagiri, Secunderabad, Hyderabad, Telangana – 500015</dd></div>
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Website</dt><dd className="text-right font-semibold text-gray-900"><a href="http://www.meeraenterprise.in/" target="_blank" rel="noreferrer" className="break-all text-primary hover:text-accent">www.meeraenterprise.in</a></dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Established</dt><dd className="font-semibold text-gray-900">2016</dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Experience</dt><dd className="font-semibold text-gray-900">10+ Years</dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Location</dt><dd className="max-w-[65%] text-right font-semibold text-gray-900">Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh – 233001</dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Website</dt><dd className="text-right font-semibold text-gray-900"><a href="http://www.brandhubgzp.in/" target="_blank" rel="noreferrer" className="break-all text-primary hover:text-accent">www.brandhubgzp.in</a></dd></div>
             </dl>
           </section>
 
@@ -47,7 +47,7 @@ export default async function InfrastructurePage() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
                 { title: "Genuine Products", description: "Products sourced from trusted and established brands." },
-                { title: "Trusted Brands", description: "A carefully selected range of furniture, appliances, fans, lighting and other products." },
+                { title: "Trusted Brands", description: "A carefully selected range of men's clothing and fashion essentials." },
                 { title: "Quality Assurance", description: "Focus on product quality, reliability and customer satisfaction." },
                 { title: "Competitive Pricing", description: "Best-value products for homes, offices, businesses and institutions." },
                 { title: "Customer Service", description: "Dedicated support from enquiry to product delivery and after-sales assistance." },

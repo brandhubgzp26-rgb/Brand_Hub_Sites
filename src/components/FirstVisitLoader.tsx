@@ -36,12 +36,12 @@ export default function FirstVisitLoader() {
       <div className="flex flex-col items-center px-6 text-center">
         <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-[0_20px_60px_rgba(11,61,145,0.18)] ring-1 ring-primary/10 sm:h-28 sm:w-28">
           <div className="absolute inset-0 rounded-full border-4 border-primary/10 border-t-accent animate-loader-spin" />
-          <Image src="/Logo.png" alt={companyInfo.name} width={104} height={58} className="h-14 w-24 object-contain sm:h-16 sm:w-28" priority />
+          <Image src="/brand-hub-logo.png" alt={companyInfo.name} width={104} height={104} className="h-24 w-24 object-contain sm:h-28 sm:w-28" priority />
         </div>
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">Welcome to</p>
         <h1 className="mt-2 flex flex-col text-4xl font-extrabold leading-[0.95] sm:text-5xl">
-          <span className="text-gray-700">Meera</span>
-          <span className="text-accent">Enterprises</span>
+          <span className="text-gray-900">Brand</span>
+          <span className="text-accent">Hub</span>
         </h1>
         <div className="mt-6 h-1 w-44 overflow-hidden bg-primary/10">
           <div className="h-full w-1/2 animate-loader-progress bg-accent" />

@@ -11,24 +11,24 @@ export default function Footer() {
 
   return (
     <footer className="bg-gray-600 text-white">
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {/* Company Info */}
           <div className="col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-1.5">
               <Image
-                src="/Logo.png"
+                src="/brand-hub-logo.png"
                 alt={companyInfo.name}
-                width={64}
-                height={36}
-                className="h-9 w-16 object-contain"
+                width={48}
+                height={48}
+                className="h-12 w-12 object-contain"
               />
               <span className="flex flex-col text-base font-bold leading-[0.95]">
-                <span className="text-gray-200">Meera</span>
-                <span className="text-accent">Enterprises</span>
+                <span className="text-gray-200">Brand</span>
+                <span className="text-accent">Hub</span>
               </span>
             </div>
-            <p className="text-xs leading-relaxed mb-3 text-white max-w-sm">
+            <p className="text-xs leading-relaxed mb-2 text-white max-w-sm">
               {companyInfo.about.short}
             </p>
             {/* Icons restored with correct SVG paths */}
@@ -65,20 +65,23 @@ export default function Footer() {
               </a>
 
               <a
-                href={companyInfo.social.indiamart}
+                href={companyInfo.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent transition-all text-xs font-bold uppercase"
-                aria-label="IndiaMART"
+                className="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent transition-all"
+                aria-label="YouTube"
               >
-                IM
+                <svg fill="currentColor" viewBox="0 0 24 24" className="w-5 h-5">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                </svg>
               </a>
+
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-2">
+            <h3 className="text-sm font-semibold text-white mb-1.5">
               Quick Links
             </h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
@@ -89,7 +92,7 @@ export default function Footer() {
                 { label: "Catalogue", href: "/catalogue" },
                 { label: "Certificates", href: "/certificates" },
                 { label: "Brands We Deal In", href: "/brand" },
-                { label: "Sub-Dealer", href: "/subdealer" },
+                { label: "ReelVerse", href: "/reelverse" },
                 { label: "Blogs", href: "/blogs" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
@@ -107,7 +110,7 @@ export default function Footer() {
 
           {/* Our Products */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-2">
+            <h3 className="text-sm font-semibold text-white mb-1.5">
               Our Products
             </h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
@@ -126,7 +129,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="col-span-2 lg:col-span-1">
-            <h3 className="text-sm font-semibold text-white mb-2">
+            <h3 className="text-sm font-semibold text-white mb-1.5">
               Get In Touch
             </h3>
             <ul className="space-y-1.5">
@@ -140,17 +143,10 @@ export default function Footer() {
                 <Phone size={14} className="text-accent shrink-0" />
                 <div className="flex items-center gap-1.5">
                   <a
-                    href={`tel:${companyInfo.contact.phone1}`}
+                    href={`tel:${companyInfo.contact.phoneHref}`}
                     className="hover:text-accent transition-colors"
                   >
                     {companyInfo.contact.phone1}
-                  </a>
-                  <span className="text-white">/</span>
-                  <a
-                    href={`tel:${companyInfo.contact.phone2}`}
-                    className="hover:text-accent transition-colors"
-                  >
-                    {companyInfo.contact.phone2}
                   </a>
                 </div>
               </li>
@@ -158,8 +154,6 @@ export default function Footer() {
                 <Mail size={14} className="mt-0.5 shrink-0 text-accent" />
                 <div className="flex min-w-0 flex-wrap items-center gap-x-1.5">
                   <a href={`mailto:${companyInfo.contact.email}`} className="transition-colors hover:text-accent">{companyInfo.contact.email}</a>
-                  <span aria-hidden="true">|</span>
-                  <a href="mailto:sales@meeraenterprise.in" className="transition-colors hover:text-accent">sales@meeraenterprise.in</a>
                 </div>
               </li>
             </ul>

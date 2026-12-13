@@ -1,7 +1,7 @@
 "use client";
 
 import { companyInfo } from "@/data/company";
-import { Award, BarChart3, BookOpenText, FolderTree, ImageIcon, Inbox, LogOut, Menu, Package, Tag, UserCircle, Users, X } from "lucide-react";
+import { Award, BarChart3, BookOpenText, FolderTree, ImageIcon, Inbox, LogOut, Menu, Package, PlayCircle, Tag, UserCircle, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -13,10 +13,10 @@ const navItems = [
   { label: "Categories", href: "/admin/categories", icon: FolderTree },
   { label: "Brands", href: "/admin/brands", icon: Tag },
   { label: "Trending", href: "/admin/projects", icon: ImageIcon },
+  { label: "ReelVerse", href: "/admin/reels", icon: PlayCircle },
   { label: "Certifications", href: "/admin/infrastructure-gallery", icon: Award },
   { label: "Blog Posts", href: "/admin/blogs", icon: BookOpenText },
   { label: "Inquiries", href: "/admin/inquiries", icon: Inbox },
-  { label: "Sub-Dealers", href: "/admin/distributors", icon: Users },
   { label: "My Profile", href: "/admin/profile", icon: UserCircle },
 ];
 
@@ -64,12 +64,12 @@ export default function AdminShell({
       <div className="border-b border-white/10 px-5 py-5">
         <Link href="/admin" className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center bg-white shadow-sm">
-            <Image src="/Logo.png" alt={companyInfo.name} width={44} height={28} className="h-7 w-11 object-contain" />
+            <Image src="/brand-hub-logo.png" alt={companyInfo.name} width={36} height={36} className="h-9 w-9 object-contain" />
           </span>
           <span>
             <span className="flex flex-col text-lg font-bold leading-[0.95]">
-              <span className="text-gray-200">Meera</span>
-              <span className="text-accent">Enterprises</span>
+              <span className="text-gray-200">Brand</span>
+              <span className="text-accent">Hub</span>
             </span>
             <span className="mt-0.5 inline-flex bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Admin</span>
           </span>

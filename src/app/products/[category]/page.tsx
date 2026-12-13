@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   const cat = await getPublicCategoryBySlug(category);
-  return { title: cat ? `${cat.name} - Meera Enterprises` : "Products" };
+  return { title: cat ? `${cat.name} - Brand Hub` : "Products" };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
@@ -48,12 +48,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <p className="mb-3 text-xs font-semibold text-white/80">
               <Link href="/" className="transition hover:text-white">Home</Link>
               <span className="mx-2 text-accent">›</span>
-              <Link href="/products" className="transition hover:text-white">Products</Link>
+              <Link href="/products" className="transition hover:text-white">Men&apos;s Clothing</Link>
               <span className="mx-2 text-accent">›</span>
               {cat.name}
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{cat.name}</h1>
-            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/90">{cat.description}</p>
+            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/90">Explore men's clothing, including casual, formal, and ethnic wear for every occasion.</p>
           </div>
         </div>
       </section>

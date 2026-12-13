@@ -1,26 +1,23 @@
 import { BookOpen, Download, ExternalLink } from "lucide-react";
 
 export const metadata = {
-  title: "Catalogue - Meera Enterprises",
-  description: "View and download the Meera Enterprises product catalogue and technical brochures.",
+  title: "Catalogue - Brand Hub",
+  description: "View and download the Brand Hub product catalogue and technical brochures.",
 };
 
 export default function CataloguePage() {
   const catalogues = [
     {
-      title: "Home Appliances Catalogue",
-      description: "Explore practical and reliable appliances for modern homes and workplaces.",
-      file: "/Home_Appliances.pdf",
+      title: "Brand Hub Clothing Catalogue",
+      description: "View the complete men's clothing range and product collection.",
+      file: "/catalogue-0001.pdf",
+      downloadName: "Brand-Hub-Catalogue-0001.pdf",
     },
     {
-      title: "Crompton Fans Catalogue",
-      description: "Browse Crompton fans and ventilation solutions for comfortable spaces.",
-      file: "/PZ_Crompton_Fans_Catalogue_-_12_Feb.pdf",
-    },
-    {
-      title: "Supreme Furniture Catalogue",
-      description: "Discover furniture solutions for homes, offices, institutions and commercial spaces.",
-      file: "/supreme.pdf",
+      title: "Brand Hub Product Catalogue",
+      description: "Browse the latest clothing styles, products and catalogue details.",
+      file: "/catalogue-0002.pdf",
+      downloadName: "Brand-Hub-Catalogue-0002.pdf",
     },
   ];
 
@@ -32,7 +29,7 @@ export default function CataloguePage() {
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Catalogue</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Product <span className="text-accent">Catalogue</span></h1>
             <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/90">
-              Browse our latest catalogues for furniture, home appliances, fans and lighting products.
+              Browse our collection of men&apos;s clothing, including casual, formal, ethnic wear, and fashion accessories.
             </p>
           </div>
         </div>
@@ -61,7 +58,7 @@ export default function CataloguePage() {
                   <a href={catalogue.file} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-accent px-4 py-2.5 text-sm font-bold text-white transition hover:bg-accent-dark">
                     <ExternalLink size={16} /> Open Catalogue
                   </a>
-                  <a href={catalogue.file} download className="inline-flex items-center gap-2 border border-gray-300 px-4 py-2.5 text-sm font-bold text-gray-700 transition hover:border-primary hover:text-primary">
+                  <a href={catalogue.file} download={catalogue.downloadName} className="inline-flex items-center gap-2 border border-gray-300 px-4 py-2.5 text-sm font-bold text-gray-700 transition hover:border-primary hover:text-primary">
                     <Download size={16} /> Download
                   </a>
                 </div>
@@ -70,9 +67,13 @@ export default function CataloguePage() {
           </div>
 
           <div className="mt-12 h-[70vh] overflow-hidden border border-gray-200 bg-white shadow-sm">
-            <iframe src="/supreme.pdf#view=FitH" title="Supreme Furniture Catalogue" className="h-full w-full" />
+            <iframe
+              src="/catalogue-0001.pdf#view=FitH"
+              title="Brand Hub Clothing Catalogue"
+              className="h-full w-full"
+            />
           </div>
-          <p className="mt-3 text-center text-sm text-gray-500">Supreme Furniture Catalogue preview. Use Open Catalogue to view any PDF in a new tab.</p>
+          <p className="mt-3 text-center text-sm text-gray-500">Brand Hub Clothing Catalogue preview. Use Open Catalogue to view or download a PDF.</p>
         </div>
       </section>
     </main>

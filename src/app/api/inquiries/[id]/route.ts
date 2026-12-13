@@ -11,13 +11,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const data = await req.json();
 
   try {
-    const updateData: { isRead?: boolean; distributorId?: string | null; assignedAt?: Date | null; status?: string } = {};
+    const updateData: { isRead?: boolean; status?: string } = {};
     if (typeof data.isRead === "boolean") updateData.isRead = data.isRead;
-    if (data.distributorId !== undefined) {
-      updateData.distributorId = data.distributorId || null;
-      updateData.assignedAt = data.distributorId ? new Date() : null;
-      if (data.distributorId) updateData.status = "new";
-    }
     if (typeof data.status === "string" && ["new", "follow-up", "accepted", "converted", "rejected"].includes(data.status)) updateData.status = data.status;
     const inquiry = await prisma.inquiry.update({ where: { id }, data: updateData });
     return NextResponse.json(inquiry);

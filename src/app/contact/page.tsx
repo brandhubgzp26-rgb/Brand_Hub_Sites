@@ -3,8 +3,8 @@ import { companyInfo } from "@/data/company";
 import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 export const metadata = {
-  title: "Contact Us - Meera Enterprises",
-  description: "Get in touch with Meera Enterprises for chairs, tables, home furniture, office furniture, home appliances, electric fans and lighting products solutions.",
+  title: "Contact Us - Brand Hub",
+  description: "Contact Brand Hub for men's clothing, product details, pricing, and help choosing the right outfit.",
 };
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
           <div>
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Contact Us</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Contact <span className="text-accent">Us</span></h1>
-            <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/90">Have a question or need a quote? Reach out and our team will get back to you promptly.</p>
+            <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/90">Looking for men&apos;s clothing or style advice? Reach out for product details, pricing, and help choosing the right outfit.</p>
           </div>
         </div>
       </section>
@@ -25,11 +25,10 @@ export default function ContactPage() {
           <div>
             <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">Get In <span className="text-accent">Touch</span></h2>
             <div className="mt-3 h-1 w-12 bg-accent" />
-            <p className="mt-6 text-sm leading-7 text-gray-600 sm:text-base">We are here to help you find the right products for your home or workplace. Contact our team for product guidance, pricing, or a quote.</p>
+            <p className="mt-6 text-sm leading-7 text-gray-600 sm:text-base">We are here to help you find the right men&apos;s clothing for every occasion. Contact our team for product guidance, pricing, or a quote.</p>
             <div className="mt-8 space-y-6">
                 {[
                   { icon: Phone, label: "Phone-1", value: companyInfo.contact.phone1, href: `tel:${companyInfo.contact.phone1}` },
-                  { icon: Phone, label: "Phone-2", value: companyInfo.contact.phone2, href: `tel:${companyInfo.contact.phone2}` },
                 ].map((item) => (
                   <div key={item.label} className="flex gap-4 border-b border-gray-100 pb-5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-accent/10">
@@ -50,8 +49,6 @@ export default function ContactPage() {
                     <h3 className="text-sm font-bold text-primary">Email</h3>
                     <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm">
                       <a href={`mailto:${companyInfo.contact.email}`} className="text-gray-600 transition-colors hover:text-accent">{companyInfo.contact.email}</a>
-                      <span className="text-gray-400" aria-hidden="true">|</span>
-                      <a href="mailto:sales@meeraenterprise.in" className="text-gray-600 transition-colors hover:text-accent">sales@meeraenterprise.in</a>
                     </div>
                   </div>
                 </div>
@@ -93,7 +90,7 @@ export default function ContactPage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="location-title" className="text-xl font-bold text-primary">Our Location</h2>
             <a
-              href="https://www.google.com/maps/place/Sikandrabad,+Uttar+Pradesh+203205/@28.4494224,77.6759846,5891m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390cbda68bb95089:0x619bd79cb5f04e01!8m2!3d28.4511246!4d77.6954889!16zL20vMGY2OWgy?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D"
+              href="https://maps.app.goo.gl/17PjAvdCuidsZg3i9"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-dark"
@@ -103,11 +100,11 @@ export default function ContactPage() {
           </div>
           <div className="aspect-[4/3] overflow-hidden border border-gray-200 shadow-sm sm:aspect-[16/7]">
             <iframe
-              src="https://www.google.com/maps?q=28.4511246,77.6954889&z=14&output=embed"
+              src="https://www.google.com/maps?q=Laal%20Darwaza%2C%20Barbarahana%2C%20Ghazipur%2C%20Uttar%20Pradesh%20233001&z=14&output=embed"
               className="h-full w-full border-0"
               allowFullScreen
               loading="lazy"
-              title="Sikandrabad, Uttar Pradesh location map"
+              title="Laal Darwaza, Barbarahana, Ghazipur location map"
             />
           </div>
         </section>

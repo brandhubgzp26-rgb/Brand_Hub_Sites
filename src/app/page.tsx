@@ -68,21 +68,22 @@ export default async function HomePage() {
             <div className="text-white pt-2 sm:pt-4">
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-sm mb-6 text-white font-medium">
                 <Award size={16} className="text-accent" />
-                <span>Furniture &amp; Home Appliances in Hyderabad</span>
+                <span>Men&apos;s Clothing in Ghazipur</span>
               </div>
               <h1 className="max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl xl:text-5xl">
-                <span className="block lg:whitespace-nowrap">Your Trusted Furniture</span>
+                <span className="block lg:whitespace-nowrap">Your Trusted Men&apos;s Clothing</span>
                 <span className="block lg:whitespace-nowrap"><span className="text-accent">Supplier &amp; Dealer</span></span>
-                <span className="block text-accent lg:whitespace-nowrap">in Hyderabad</span>
+                <span className="block text-accent lg:whitespace-nowrap">in Ghazipur</span>
               </h1>
               <ul className="space-y-3 mb-8">
                 {[
-                  "Genuine Products from Trusted Brands",
-                  "Home Furniture & Office Furniture",
-                  "Home Appliances, Electric Fans & Lighting",
-                  "Competitive Prices & Reliable Service",
-                  "Residential & Commercial Supply",
-                  "Serving Hyderabad, Secunderabad & Tirumalagiri",
+                  "Premium Quality Men's Clothing from Trusted Brands",
+                  "Casual Wear, Formal Wear & Ethnic Wear",
+                  "Shirts, T-Shirts, Jeans, Trousers & Men's Accessories",
+                  "Latest Fashion Trends at Competitive Prices",
+                  "Genuine Products & Reliable Service",
+                  "Retail & Wholesale Clothing Supply",
+                  "Serving Ghazipur & Across Uttar Pradesh",
                 ].map((item) => (
                   <li
                     key={item}
@@ -183,14 +184,14 @@ export default async function HomePage() {
               <span className="text-sm font-bold uppercase tracking-[0.16em] text-primary">About Company</span>
             </div>
             <h2 className="mt-5 text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
-              Quality, Comfort and <span className="text-accent">Style</span> for Every Space
+              Style, Comfort and <span className="text-accent">Confidence</span>
             </h2>
             <div className="mt-6 space-y-4 text-sm leading-7 text-gray-600 sm:text-base">
-              <p><strong className="text-primary">Meera Enterprises</strong> was established with a simple vision - to bring quality, comfort and style to every home and workplace.</p>
-              <p>We are a trusted destination for furniture, chairs, tables, home appliances, fans, lighting and more, offering genuine products from trusted brands at the best prices.</p>
+              <p><strong><span className="text-gray-900">Brand</span> <span className="text-accent">Hub</span></strong> was established with a simple vision - to bring quality, comfort and style to every customer.</p>
+              <p>We are a trusted destination for men&apos;s clothing, offering stylish shirts, T-shirts, jeans, trousers, ethnic wear, and fashion essentials from trusted brands at competitive prices.</p>
             </div>
             <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {["Genuine products", "Trusted brands", "Best prices", "Friendly support"].map((item) => (
+              {["Wide clothing range", "Latest fashion trends", "Competitive prices", "Reliable support"].map((item) => (
                 <div key={item} className="flex items-center gap-2 text-sm font-semibold text-gray-700">
                   <CheckCircle size={18} className="shrink-0 text-accent" />
                   {item}
@@ -203,10 +204,10 @@ export default async function HomePage() {
           </div>
 
           <div className="relative h-72 overflow-hidden sm:h-88">
-            <Image src="/images/ch.png" alt="Meera Enterprises chair and furniture" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/3.jpg" alt={`${companyInfo.name} men's clothing collection`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             <div className="absolute bottom-0 right-0 bg-white/95 px-6 py-4 text-right shadow-lg">
-              <span className="block text-2xl font-extrabold text-accent">Better Homes</span>
-              <span className="text-sm font-bold text-primary">Happier You</span>
+              <span className="block text-2xl font-extrabold text-accent">Better Style</span>
+              <span className="text-sm font-bold text-primary">Greater Confidence</span>
             </div>
           </div>
         </div>
@@ -226,8 +227,8 @@ export default async function HomePage() {
               Our Product Range
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Chairs, tables, home furniture, office furniture, home appliances,
-              electric fans and lighting products for every space.
+              Shirts, T-shirts, jeans, trousers, ethnic wear, and men&apos;s accessories
+              for casual, formal, and everyday style.
             </p>
           </div>
 
@@ -375,7 +376,7 @@ export default async function HomePage() {
               Featured Products
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Explore quality furniture, appliances, fans, lighting and more from trusted brands for your home and workplace.
+              Explore premium men&apos;s clothing, latest fashion trends, and wardrobe essentials from trusted brands.
             </p>
           </div>
 
@@ -457,7 +458,7 @@ export default async function HomePage() {
               Why Choose Us?
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Genuine products, trusted brands, helpful guidance, and reliable service for every home and workplace.
+              Genuine products, trusted brands, helpful styling guidance, and reliable service for every customer.
             </p>
           </div>
 
@@ -537,13 +538,13 @@ export default async function HomePage() {
               {
                 step: "01",
                 title: "Understand Your Requirement",
-                desc: "Tell us what you need for your home, office, commercial space or project.",
+                desc: "Tell us the style, size, occasion, and quantity you need.",
                 icon: <Phone size={32} />,
               },
               {
                 step: "02",
                 title: "Product Selection",
-                desc: "Our team helps you choose the right furniture, appliances, fans, lighting and other products according to your requirements and budget.",
+                desc: "Our team helps you choose the right clothing, fit, color, and style according to your requirements and budget.",
                 icon: <Wrench size={32} />,
               },
               {
@@ -600,75 +601,75 @@ export default async function HomePage() {
             <div className="inline-flex items-center justify-center gap-3 mb-4">
               <div className="w-10 h-0.5 bg-primary" />
               <span className="text-primary font-bold text-sm uppercase tracking-[0.2em]">
-                Products for Every Space
+                Men&apos;s Wear for Every Occasion
               </span>
             </div>
             <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
               Fields of Application
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Our wide range of quality products is suitable for homes, offices,
-              commercial spaces, institutions, and everyday requirements.
+              Our wide range of men&apos;s clothing suits casual outings, formal occasions,
+              festive celebrations, retail stores, and wholesale buyers.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
             {[
               {
-                title: "Home & Residential",
+                title: "Casual Wear",
                 items: [
-                  "Living Room Furniture",
-                  "Bedroom Furniture",
-                  "Dining Furniture",
-                  "Home Appliances",
-                  "Fans & Lighting",
-                  "Home Utility Products",
+                  "T-Shirts",
+                  "Casual Shirts",
+                  "Jeans",
+                  "Chinos",
+                  "Polo Shirts",
+                  "Casual Accessories",
                 ],
                 color: "border-blue-200",
               },
               {
-                title: "Office & Commercial",
+                title: "Formal Wear",
                 items: [
-                  "Office Chairs",
-                  "Office Tables & Workstations",
-                  "Reception & Waiting Area Furniture",
-                  "Storage Solutions",
-                  "Commercial Furniture",
-                  "Lighting Solutions",
+                  "Formal Shirts",
+                  "Dress Trousers",
+                  "Blazers",
+                  "Formal Shoes",
+                  "Ties & Belts",
+                  "Office Accessories",
                 ],
                 color: "border-green-200",
               },
               {
-                title: "Education & Institutions",
+                title: "Ethnic Wear",
                 items: [
-                  "School Furniture",
-                  "Classroom Chairs & Tables",
-                  "College & Institute Furniture",
-                  "Institutional Seating",
-                  "Office & Staff Furniture",
+                  "Kurtas",
+                  "Kurta Sets",
+                  "Nehru Jackets",
+                  "Ethnic Bottom Wear",
+                  "Festive Accessories",
                 ],
                 color: "border-orange-200",
               },
               {
-                title: "Business & Workplace",
+                title: "Clothing for Every Occasion",
                 items: [
-                  "Corporate Offices",
-                  "Shops & Showrooms",
-                  "Hotels & Restaurants",
-                  "Commercial Establishments",
-                  "Workspaces & Meeting Rooms",
-                  "New Office Setup",
+                  "Workwear & Office Wear",
+                  "Casual Outings",
+                  "Festivals & Celebrations",
+                  "Wedding & Party Wear",
+                  "Retail & Wholesale Orders",
+                  "Everyday Fashion",
                 ],
                 color: "border-purple-200",
               },
               {
-                title: "Everyday Solutions",
+                title: "Everyday Essentials",
                 items: [
-                  "Fans & Electrical Products",
-                  "Lighting Products",
-                  "Furniture Accessories",
-                  "Utility Products",
-                  "Comfort & Workspace Solutions",
+                  "Innerwear",
+                  "Sleepwear",
+                  "Socks",
+                  "Caps",
+                  "Wallets & Belts",
                 ],
                 color: "border-yellow-200",
               },
@@ -711,7 +712,7 @@ export default async function HomePage() {
               Ratings & Reviews
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              See what our customers say about us on GeM Portal.
+              See what our customers say about us on Social Handle.
             </p>
           </div>
 
@@ -734,8 +735,8 @@ export default async function HomePage() {
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               We deal in trusted and well-known brands, offering genuine products
-              across furniture, home appliances, fans, lighting and commercial
-              solutions.
+              across men&apos;s clothing, casual wear, formal wear, ethnic wear, and
+              fashion accessories.
             </p>
           </div>
 
@@ -772,7 +773,7 @@ export default async function HomePage() {
                Insights & Updates
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Stay informed with the latest product updates, buying guides, home & office ideas, and trends in furniture, appliances, fans and lighting solutions.
+              Stay informed with the latest clothing updates, styling guides, fashion ideas, and trends in men&apos;s wear.
             </p>
           </div>
 
@@ -857,21 +858,18 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-white">
               <h2 className="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">
-                Ready to Upgrade Your{" "}
-                <span className="text-accent">Home or Workplace?</span>
+                Looking for Quality{" "}
+                <span className="text-accent">Men&apos;s Clothing?</span>
               </h2>
               <p className="text-blue-100 mb-8 text-lg">
-                Looking for quality furniture, office essentials, home appliances,
-                fans or lighting products? <strong>Meera Enterprises</strong> offers
-                genuine products from trusted brands at competitive prices. Contact
-                us today for product details, pricing and assistance in choosing
-                the right solution.
+                Looking for quality men&apos;s clothing, stylish outfits, or everyday fashion essentials? <strong><span className="text-gray-900">Brand</span> <span className="text-accent">Hub</span></strong> offers a wide range of men&apos;s wear, featuring the latest styles and quality products at competitive prices. Contact us today for product details, pricing, and assistance in choosing the right outfit.
               </p>
               <div className="space-y-4">
                 {[
-                  "Wide Range of Furniture & Home Products",
-                  "Genuine Products from Trusted Brands",
-                  "Competitive Prices with Reliable Service",
+                  "Wide Range of Men's Clothing & Fashion",
+                  "Shirts, T-Shirts, Jeans, Trousers & Ethnic Wear",
+                  "Latest Fashion Trends at Competitive Prices",
+                  "Quality Products with Reliable Service",
                   "Quick Response to Your Enquiry",
                 ].map((item) => (
                   <div

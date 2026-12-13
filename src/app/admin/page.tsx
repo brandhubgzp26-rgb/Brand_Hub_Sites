@@ -1,7 +1,7 @@
 "use client";
 
 import AdminShell from "@/components/admin/AdminShell";
-import { BookOpenText, FolderTree, Inbox, Package, Tag, TrendingUp, Users } from "lucide-react";
+import { BookOpenText, FolderTree, Inbox, Package, PlayCircle, Tag, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -27,7 +27,7 @@ interface Stats {
   categories: number;
   brands: number;
   blogs: number;
-  activeDistributors: number;
+  reels: number;
   inquiries: { total: number; unread: number };
   recentInquiries: Inquiry[];
   categoriesWithCounts?: CategoryCount[];
@@ -90,7 +90,7 @@ export default function AdminDashboard() {
     { label: "Categories", value: stats?.categories ?? 0, icon: FolderTree, tone: "bg-orange-50 text-accent", href: "/admin/categories" },
     { label: "Total Brands", value: stats?.brands ?? 0, icon: Tag, tone: "bg-cyan-50 text-cyan-700", href: "/admin/brands" },
     { label: "Blog Posts", value: stats?.blogs ?? 0, icon: BookOpenText, tone: "bg-emerald-50 text-emerald-700", href: "/admin/blogs" },
-    { label: "Active Sub-Dealers", value: stats?.activeDistributors ?? 0, icon: Users, tone: "bg-cyan-50 text-cyan-700", href: "/admin/distributors" },
+    { label: "ReelVerse", value: stats?.reels ?? 0, icon: PlayCircle, tone: "bg-purple-50 text-purple-700", href: "/admin/reels" },
     { label: "Unread Inquiries", value: stats?.inquiries.unread ?? 0, icon: Inbox, tone: "bg-amber-50 text-amber-700", href: "/admin/inquiries" },
   ];
 

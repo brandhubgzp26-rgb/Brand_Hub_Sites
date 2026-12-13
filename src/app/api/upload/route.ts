@@ -1,6 +1,7 @@
 import { jsonError, logServerError } from "@/lib/api";
 import { getSession } from "@/lib/auth";
 import { isR2Configured, uploadToR2 } from "@/lib/r2";
+import { isSupabaseStorageConfigured, uploadToSupabaseStorage } from "@/lib/supabaseStorage";
 import { mkdir, writeFile } from "fs/promises";
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
@@ -49,6 +50,15 @@ export async function POST(req: NextRequest) {
     const maxSize = isCertificateUpload ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
     if (file.size > maxSize) {
       return NextResponse.json({ error: `File must be under ${isCertificateUpload ? 15 : 5}MB` }, { status: 400 });
+    }
+
+    if (file.type.startsWith("image/")) {
+      if (!isSupabaseStorageConfigured()) {
+        return jsonError("Supabase Storage is not configured for image uploads.", 503);
+      }
+
+      const url = await uploadToSupabaseStorage(file, folder, { allowedTypes, maxSize });
+      return NextResponse.json({ url, storage: "supabase" });
     }
 
     if (isR2Configured()) {

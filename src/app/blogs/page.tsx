@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Blog & Insights - Meera Enterprises",
-  description: "Helpful ideas, buying guides, product information and the latest trends in furniture, home appliances, office solutions, fans and lighting.",
+  title: "Blog & Insights - Brand Hub",
+  description: "Helpful styling ideas, clothing guides, product information, and the latest trends in men's fashion.",
 };
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,7 @@ export default async function BlogsPage({ searchParams }: { searchParams: Promis
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Blog &amp; Insights</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Blog <span className="text-accent">&amp; Insights</span></h1>
             <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/90">
-              Helpful ideas, buying guides, product information and the latest trends in furniture, home appliances, office solutions, fans and lighting.
+              Helpful styling ideas, clothing guides, product information, and the latest trends in men's fashion.
             </p>
           </div>
         </div>

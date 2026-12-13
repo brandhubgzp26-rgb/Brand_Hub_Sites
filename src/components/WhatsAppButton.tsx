@@ -5,7 +5,7 @@ import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppButton() {
   const message = encodeURIComponent(
-    "Hello Meera Enterprises! I'm interested in your furniture, home appliances, fans and lighting products. Could you please share the available products, prices and details?"
+    "Hello Brand Hub! I'm interested in your furniture, home appliances, fans and lighting products. Could you please share the available products, prices and details?"
   );
 
   return (

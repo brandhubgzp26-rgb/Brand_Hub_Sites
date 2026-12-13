@@ -5,7 +5,7 @@ type RemotePattern = NonNullable<NonNullable<NextConfig["images"]>["remotePatter
 const remotePatterns: RemotePattern[] = [
   {
     protocol: "https" as const,
-    hostname: "pub-6f6e10a32fff4209bd4d2f49885eafe7.r2.dev",
+    hostname: "*.r2.dev",
     port: "",
     pathname: "/**",
     search: "",
@@ -28,6 +28,25 @@ if (process.env.R2_PUBLIC_URL) {
     }
   } catch {
     // Invalid R2_PUBLIC_URL should not prevent the app from starting.
+  }
+}
+
+if (process.env.SUPABASE_URL) {
+  try {
+    const supabaseUrl = new URL(process.env.SUPABASE_URL);
+    const pattern = {
+      protocol: supabaseUrl.protocol.replace(":", "") as "http" | "https",
+      hostname: supabaseUrl.hostname,
+      port: supabaseUrl.port,
+      pathname: "/storage/v1/object/**",
+      search: "",
+    };
+
+    if (!remotePatterns.some((remotePattern) => remotePattern.hostname === pattern.hostname)) {
+      remotePatterns.push(pattern);
+    }
+  } catch {
+    // Invalid SUPABASE_URL should not prevent the app from starting.
   }
 }
 

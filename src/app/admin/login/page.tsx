@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
         <div className="flex flex-col items-center mb-10">
           <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-8 shadow-xl shadow-gray-900/10">
             <Image
-              src="/Logo.png"
+              src="/brand-hub-logo.png"
               alt={companyInfo.name}
               width={48}
               height={48}
@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Welcome Back</h1>
           <p className="text-base text-gray-500 mt-2">
-            Sign in to your Meera Enterprises admin panel
+            Sign in to your Brand Hub admin panel
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-gray-50 border border-gray-200 rounded-2xl py-4 pl-12 pr-4 text-base font-medium focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
-                placeholder="admin@meeraenterprise.in"
+                placeholder="admin@admin.in"
               />
             </div>
           </div>

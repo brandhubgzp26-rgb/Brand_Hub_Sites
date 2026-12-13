@@ -45,7 +45,7 @@ function getAdminRecipients() {
 async function sendToOne(to: string, subject: string, html: string): Promise<EmailResult> {
   try {
     const result = await resend.emails.send({
-      from: process.env.EMAIL_FROM || "Meera Enterprises <noreply@meeraenterprise.in>",
+      from: process.env.EMAIL_FROM || "Brand Hub <noreply@brandhub.in>",
       to: [to],
       subject,
       html,
@@ -130,7 +130,7 @@ export async function sendCustomerConfirmation(data: InquiryEmailData): Promise<
     <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto">
       <div style="background:#0B3D91;padding:24px;border-radius:12px 12px 0 0;text-align:center">
         <h2 style="color:#fff;margin:0">Thank You for Your Inquiry</h2>
-        <p style="color:#93c5fd;margin:8px 0 0;font-size:14px">Meera Enterprises</p>
+        <p style="color:#93c5fd;margin:8px 0 0;font-size:14px">Brand Hub</p>
       </div>
       <div style="background:#fff;padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px">
         <p style="color:#374151;font-size:15px;line-height:1.6">Dear <strong>${escapeHtml(data.name)}</strong>,</p>
@@ -153,14 +153,14 @@ export async function sendCustomerConfirmation(data: InquiryEmailData): Promise<
           <a href="https://wa.me/${companyInfo.contact.whatsapp}" style="background:#25D366;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600">WhatsApp</a>
         </div>
         <hr style="border:0;border-top:1px solid #e5e7eb;margin:20px 0">
-        <p style="color:#9ca3af;font-size:12px;text-align:center">Meera Enterprises | Tirumalagiri, Hyderabad, Telangana, India</p>
+        <p style="color:#9ca3af;font-size:12px;text-align:center">Brand Hub | Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh 233001</p>
       </div>
     </div>
   `;
 
   return sendEmail({
     to: [data.email],
-    subject: "We have received your inquiry - Meera Enterprises",
+    subject: "We have received your inquiry - Brand Hub",
     html,
   });
 }

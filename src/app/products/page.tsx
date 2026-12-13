@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Products - Meera Enterprises",
-  description: "Browse our complete range of Chairs, tables, home furniture, office furniture, home appliances, electric fans and lighting products for every solutions.",
+  title: "Products - Brand Hub",
+  description: "Browse men's clothing at Brand Hub, including shirts, T-shirts, jeans, trousers, casual, formal, and ethnic wear.",
 };
 
 export const dynamic = "force-dynamic";
@@ -25,7 +25,7 @@ export default async function ProductsPage() {
           <div>
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Products</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Our <span className="text-accent">Products</span></h1>
-            <p className="mt-3 mb-6 max-w-2xl text-sm font-medium leading-relaxed text-white/90 sm:mb-7">Comprehensive range of chairs, tables, home furniture, office furniture, home appliances, electric fans and lighting products.</p>
+            <p className="mt-3 mb-6 max-w-2xl text-sm font-medium leading-relaxed text-white/90 sm:mb-7">Explore men's shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories.</p>
             <div className="flex flex-wrap gap-3">
             <Link href="/catalogue" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-sm font-bold text-white transition hover:bg-accent-dark">
               View Catalogue <ArrowRight size={18} />

@@ -3,8 +3,8 @@ import { getPublicBrands } from "@/lib/publicGalleries";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Brands - Meera Enterprises",
-  description: "Explore trusted brands offering genuine furniture, appliances, fans, lighting and commercial solutions.",
+  title: "Brands - Brand Hub",
+  description: "Explore trusted brands offering quality men's clothing and fashion collections.",
 };
 
 export default async function ClientsPage() {
@@ -18,7 +18,7 @@ export default async function ClientsPage() {
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Brands</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">We Deal In <span className="text-accent">Brands</span></h1>
             <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/90">
-              Trusted brands and genuine products for every home, office and commercial space.
+              Explore trusted clothing brands and quality men's fashion for every occasion.
             </p>
           </div>
         </div>
@@ -29,7 +29,7 @@ export default async function ClientsPage() {
           <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">Trusted <span className="text-accent">Brands</span></h2>
           <div className="mt-3 h-1 w-12 bg-accent" />
           <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
-            We deal in trusted and well-known brands, offering genuine products across furniture, home appliances, fans, lighting and commercial solutions.
+            We deal in trusted and well-known brands, offering quality men's clothing and fashion collections for every occasion.
           </p>
         </div>
           

@@ -3,7 +3,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; prismaSchemaVersion?: string };
 
-const prismaSchemaVersion = "brands-v1";
+const prismaSchemaVersion = "reels-v1";
 
 function createPrismaClient() {
 	const connectionString = process.env.DATABASE_URL;

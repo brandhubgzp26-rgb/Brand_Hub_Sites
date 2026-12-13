@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
       const [items, total] = await prisma.$transaction([
         prisma.inquiry.findMany({
           where,
-          include: { product: { select: { name: true, slug: true } }, distributor: { select: { id: true, name: true, company: true } } },
+          include: { product: { select: { name: true, slug: true } } },
           orderBy: { createdAt: "desc" },
           skip: (page - 1) * pageSize,
           take: pageSize,
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
 
     const inquiries = await prisma.inquiry.findMany({
       where,
-      include: { product: { select: { name: true, slug: true } }, distributor: { select: { id: true, name: true, company: true } } },
+      include: { product: { select: { name: true, slug: true } } },
       orderBy: { createdAt: "desc" },
     });
     return NextResponse.json(inquiries);

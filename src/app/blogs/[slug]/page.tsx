@@ -11,9 +11,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const blog = await getPublishedBlogBySlug(slug);
-  if (!blog) return { title: "Blog - Meera Enterprises" };
+  if (!blog) return { title: "Blog - Brand Hub" };
   return {
-    title: `${blog.title} - Meera Enterprises`,
+    title: `${blog.title} - Brand Hub`,
     description: blog.excerpt,
     openGraph: { title: blog.title, description: blog.excerpt, images: blog.coverImage ? [{ url: blog.coverImage }] : undefined },
   };
