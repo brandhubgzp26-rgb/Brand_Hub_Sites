@@ -44,7 +44,9 @@ export default async function ClientsPage() {
                     src={brand.image}
                     alt={brand.name}
                     fill 
-                    className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300" 
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                    unoptimized
+                    className="object-contain"
                   />
                 </div>
                 <span className="text-gray-700 text-sm font-semibold tracking-wide text-center">

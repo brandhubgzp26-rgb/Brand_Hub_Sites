@@ -751,7 +751,7 @@ export default async function HomePage() {
                   alt={brand.name}
                   width={140}
                   height={60}
-                  className="max-h-16 w-auto object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300 grayscale group-hover:grayscale-0"
+                  className="max-h-16 w-auto object-contain"
                 />
               </div>
             ))}
