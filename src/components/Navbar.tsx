@@ -83,7 +83,7 @@ export default function Navbar() {
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2 shrink-0">
         <Image src="/brand-hub-logo.png" alt={companyInfo.name} width={64} height={64} className="h-12 w-12 object-contain" priority />
-        <span className="flex flex-col text-xl font-extrabold leading-[0.95] tracking-tight">
+        <span className="flex flex-col text-2xl font-extrabold leading-[0.95] tracking-tight">
           <span className="text-gray-900">Brand</span>
           <span className="text-accent">Hub</span>
         </span>

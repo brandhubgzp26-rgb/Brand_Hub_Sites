@@ -71,6 +71,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(blogs);
   } catch (error) {
     logServerError("api.blogs.GET", error);
+    if (error && typeof error === "object" && "code" in error && error.code === "P2022") {
+      return jsonError("Blog storage schema is outdated. Run the database migration before managing blog posts.", 503);
+    }
     const status = isDatabaseUnavailableError(error) ? 503 : 500;
     return jsonError(status === 503 ? DATABASE_UNAVAILABLE_MESSAGE : "Unable to load blog posts.", status);
   }

@@ -72,7 +72,7 @@ export default async function HomePage() {
               </div>
               <h1 className="max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl xl:text-5xl">
                 <span className="block lg:whitespace-nowrap">Your Trusted Men&apos;s Clothing</span>
-                <span className="block lg:whitespace-nowrap"><span className="text-accent">Supplier &amp; Dealer</span></span>
+                <span className="block lg:whitespace-nowrap"><span className="text-accent">Store &amp; Fashion Store</span></span>
                 <span className="block text-accent lg:whitespace-nowrap">in Ghazipur</span>
               </h1>
               <ul className="space-y-3 mb-8">

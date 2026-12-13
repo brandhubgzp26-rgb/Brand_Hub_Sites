@@ -23,7 +23,7 @@ export default function Footer() {
                 height={48}
                 className="h-12 w-12 object-contain"
               />
-              <span className="flex flex-col text-base font-bold leading-[0.95]">
+              <span className="flex flex-col text-xl font-bold leading-[0.95] tracking-tight">
                 <span className="text-gray-200">Brand</span>
                 <span className="text-accent">Hub</span>
               </span>

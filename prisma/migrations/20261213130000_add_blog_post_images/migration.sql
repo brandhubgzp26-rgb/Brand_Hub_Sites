@@ -1,0 +1,2 @@
+ALTER TABLE "BlogPost"
+ADD COLUMN "images" TEXT NOT NULL DEFAULT '[]';
