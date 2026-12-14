@@ -82,7 +82,6 @@ export default async function HomePage() {
                   "Shirts, T-Shirts, Jeans, Trousers & Men's Accessories",
                   "Latest Fashion Trends at Competitive Prices",
                   "Genuine Products & Reliable Service",
-                  "Retail & Wholesale Clothing Supply",
                   "Serving Ghazipur & Across Uttar Pradesh",
                 ].map((item) => (
                   <li
@@ -165,7 +164,7 @@ export default async function HomePage() {
                   </span>
                 </a>
                 <div className="text-gray-900 text-sm font-bold flex items-center gap-1">
-                  <Factory size={14} /> Since 2016
+                  <Factory size={14} /> Since 2022
                 </div>
               </div>
             </div>

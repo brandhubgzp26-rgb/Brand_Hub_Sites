@@ -82,7 +82,7 @@ const jsonLd = {
   image: `${siteUrl}/brand-hub-logo.png`,
   description:
     "Trusted men's clothing store in Ghazipur, Uttar Pradesh, offering shirts, T-shirts, jeans, trousers, ethnic wear and men's accessories.",
-  foundingDate: "2021",
+  foundingDate: "2022",
   telephone: "+91-6394421220",
   email: "fa570040@gmail.com",
   priceRange: "$$",
@@ -96,7 +96,7 @@ const jsonLd = {
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Laal Darwaza, Barbarahana",
+    streetAddress: "Laal Darwaza",
     addressLocality: "Ghazipur",
     addressRegion: "Uttar Pradesh",
     postalCode: "233001",

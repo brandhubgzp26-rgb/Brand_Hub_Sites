@@ -2,10 +2,10 @@ export const companyInfo = {
   name: "Brand Hub",
   fullName: "Brand Hub",
   tagline: "Style That Speaks. Fashion for Every Occasion.",
-  established: 2016,
+  established: 2022,
   ceo: "Faizam ",
   employees: "11 to 25",
-  experience: "10+",
+  experience: "4+",
   clients: "2000",
   projects: "5000+",
   rating: 4.5,
@@ -23,7 +23,7 @@ export const companyInfo = {
   addresses: [
     {
       label: "Head Office",
-      address: "Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh 233001",
+      address: "Laal Darwaza, Ghazipur, Uttar Pradesh 233001",
     },
   ],
   
@@ -80,7 +80,7 @@ export const companyInfo = {
   ],
   
   statsItems: [
-    { value: "10+", label: "Years Experience" },
+    { value: "4+", label: "Years Experience" },
     { value: "50000+", label: "Happy Clients" },
     { value: "110+", label: "Projects Completed" },
     { value: "2+", label: "Years Product Life" },

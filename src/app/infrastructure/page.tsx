@@ -31,12 +31,12 @@ export default async function InfrastructurePage() {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Business profile</p>
             <h2 id="business-profile-title" className="mt-2 text-2xl font-extrabold text-primary">{companyInfo.name}</h2>
             <p className="mt-2 text-sm leading-6 text-gray-600">
-              {companyInfo.name} is a men's fashion destination based in <strong className="font-semibold text-gray-800">Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh</strong>. We offer <strong className="font-semibold text-gray-800">shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories</strong> at competitive prices, with quality products and reliable service.
+              {companyInfo.name} is a men&apos;s fashion destination based in <strong className="font-semibold text-gray-800">Laal Darwaza, Ghazipur, Uttar Pradesh</strong>. We offer <strong className="font-semibold text-gray-800">shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories</strong> at competitive prices, with quality products and reliable service.
             </p>
             <dl className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Established</dt><dd className="font-semibold text-gray-900">2016</dd></div>
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Experience</dt><dd className="font-semibold text-gray-900">10+ Years</dd></div>
-              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Location</dt><dd className="max-w-[65%] text-right font-semibold text-gray-900">Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh – 233001</dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Established</dt><dd className="font-semibold text-gray-900">2022</dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Experience</dt><dd className="font-semibold text-gray-900">4+ Years</dd></div>
+              <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Location</dt><dd className="max-w-[65%] text-right font-semibold text-gray-900">Laal Darwaza, Ghazipur, Uttar Pradesh – 233001</dd></div>
               <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Website</dt><dd className="text-right font-semibold text-gray-900"><a href="http://www.brandhubgzp.in/" target="_blank" rel="noreferrer" className="break-all text-primary hover:text-accent">www.brandhubgzp.in</a></dd></div>
             </dl>
           </section>

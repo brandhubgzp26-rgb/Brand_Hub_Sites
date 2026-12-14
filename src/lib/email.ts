@@ -153,7 +153,7 @@ export async function sendCustomerConfirmation(data: InquiryEmailData): Promise<
           <a href="https://wa.me/${companyInfo.contact.whatsapp}" style="background:#25D366;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600">WhatsApp</a>
         </div>
         <hr style="border:0;border-top:1px solid #e5e7eb;margin:20px 0">
-        <p style="color:#9ca3af;font-size:12px;text-align:center">Brand Hub | Laal Darwaza, Barbarahana, Ghazipur, Uttar Pradesh 233001</p>
+        <p style="color:#9ca3af;font-size:12px;text-align:center">Brand Hub | Laal Darwaza, Ghazipur, Uttar Pradesh 233001</p>
       </div>
     </div>
   `;
