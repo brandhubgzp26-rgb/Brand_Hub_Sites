@@ -5,16 +5,38 @@ import { createPortal } from "react-dom";
 import { MessageCircle, Phone, X } from "lucide-react";
 import { companyInfo } from "@/data/company";
 import InquiryForm from "@/components/InquiryForm";
+import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
 
 interface EnquiryButtonProps {
   productName: string;
+  productCategory?: string;
+  productDescription?: string;
+  productPrice?: string;
+  productSpecifications?: Record<string, string>;
+  productApplications?: string[];
   label?: string;
   className?: string;
 }
 
-export default function EnquiryButton({ productName, label = "Send Enquiry", className }: EnquiryButtonProps) {
+export default function EnquiryButton({
+  productName,
+  productCategory,
+  productDescription,
+  productPrice,
+  productSpecifications,
+  productApplications,
+  label = "Send Enquiry",
+  className,
+}: EnquiryButtonProps) {
   const [open, setOpen] = useState(false);
-  const whatsappText = encodeURIComponent(`Hello, I want to enquire about ${productName}. Please share details.`);
+  const whatsappText = encodeURIComponent(buildProductWhatsAppMessage({
+    name: productName,
+    category: productCategory,
+    description: productDescription,
+    price: productPrice,
+    specifications: productSpecifications,
+    applications: productApplications,
+  }));
 
   useEffect(() => {
     if (!open) return;

@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               {cat.name}
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{cat.name}</h1>
-            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/90">Explore men's clothing, including casual, formal, and ethnic wear for every occasion.</p>
+            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/90">Explore men&apos;s clothing, including casual, formal, and ethnic wear for every occasion.</p>
           </div>
         </div>
       </section>
@@ -77,7 +77,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                     <Link href={`/products/${category}/${product.id}`} className="flex-1 flex items-center justify-center gap-2 bg-gray-900 text-white py-3 rounded-lg text-xs font-bold hover:bg-black transition-colors">
                       View <ArrowRight size={14} />
                     </Link>
-                    <EnquiryButton productName={product.name} className="flex-1 border border-gray-200 py-3 rounded-lg text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors" />
+                    <EnquiryButton
+                      productName={product.name}
+                      productCategory={product.category}
+                      productDescription={product.description}
+                      productPrice={product.pricePerMeter}
+                      productSpecifications={product.specifications}
+                      productApplications={product.applications}
+                      className="flex-1 border border-gray-200 py-3 rounded-lg text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors"
+                    />
                   </div>
                 </div>
               </div>

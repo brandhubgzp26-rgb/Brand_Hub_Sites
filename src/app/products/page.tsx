@@ -25,7 +25,7 @@ export default async function ProductsPage() {
           <div>
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Products</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Our <span className="text-accent">Products</span></h1>
-            <p className="mt-3 mb-6 max-w-2xl text-sm font-medium leading-relaxed text-white/90 sm:mb-7">Explore men's shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories.</p>
+            <p className="mt-3 mb-6 max-w-2xl text-sm font-medium leading-relaxed text-white/90 sm:mb-7">Explore men&apos;s shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories.</p>
             <div className="flex flex-wrap gap-3">
             <Link href="/catalogue" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-sm font-bold text-white transition hover:bg-accent-dark">
               View Catalogue <ArrowRight size={18} />
@@ -55,7 +55,11 @@ export default async function ProductsPage() {
                     <Link href={`/products/${cat.slug}`} className="flex-1 bg-gray-900 text-white text-center py-3 rounded-lg text-xs font-bold hover:bg-black transition-colors">
                       View Products
                     </Link>
-                    <EnquiryButton productName={cat.name} className="inline-flex flex-1 items-center justify-center rounded-lg bg-accent py-3 text-xs font-bold text-white transition-colors hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+                    <EnquiryButton
+                      productName={cat.name}
+                      productDescription={cat.description}
+                      className="inline-flex flex-1 items-center justify-center rounded-lg bg-accent py-3 text-xs font-bold text-white transition-colors hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    />
                   </div>
                 </div>
               </div>
@@ -78,7 +82,16 @@ export default async function ProductsPage() {
                 <Link href={`/products/${product.categorySlug}/${product.id}`} className="font-bold text-gray-900 text-sm mb-4 block hover:text-accent transition-colors">
                   {product.name}
                 </Link>
-                <EnquiryButton productName={product.name} label="Inquire" className="inline-flex w-full items-center justify-center rounded-lg bg-accent py-2 text-[11px] font-bold text-white transition-colors hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+                <EnquiryButton
+                  productName={product.name}
+                  productCategory={product.category}
+                  productDescription={product.description}
+                  productPrice={product.pricePerMeter}
+                  productSpecifications={product.specifications}
+                  productApplications={product.applications}
+                  label="Inquire"
+                  className="inline-flex w-full items-center justify-center rounded-lg bg-accent py-2 text-[11px] font-bold text-white transition-colors hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                />
               </div>
             ))}
           </div>

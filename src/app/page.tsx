@@ -272,6 +272,7 @@ export default async function HomePage() {
                     </Link>
                     <EnquiryButton
                       productName={cat.name}
+                      productDescription={cat.description}
                       className="flex-[1.5] inline-flex items-center justify-center gap-2 border-2 border-gray-200 text-gray-900 hover:border-primary hover:text-primary px-4 py-3 rounded-xl text-xs font-bold transition-all"
                     />
                   </div>
@@ -351,6 +352,11 @@ export default async function HomePage() {
                     </Link>
                     <EnquiryButton
                       productName={product.name}
+                      productCategory={product.category}
+                      productDescription={product.description}
+                      productPrice={product.pricePerMeter}
+                      productSpecifications={product.specifications}
+                      productApplications={product.applications}
                       label="Ask for Details"
                       className="inline-flex items-center justify-center gap-2 border-2 border-gray-200 text-gray-900 hover:border-primary hover:text-primary px-4 py-2.5 rounded-xl text-xs font-bold transition-all"
                     />
@@ -424,6 +430,11 @@ export default async function HomePage() {
                     </Link>
                     <EnquiryButton
                       productName={product.name}
+                      productCategory={product.category}
+                      productDescription={product.description}
+                      productPrice={product.pricePerMeter}
+                      productSpecifications={product.specifications}
+                      productApplications={product.applications}
                       label="Ask for Details"
                       className="inline-flex items-center justify-center gap-2 border-2 border-gray-200 text-gray-900 hover:border-primary hover:text-primary px-4 py-2.5 rounded-xl text-xs font-bold transition-all"
                     />

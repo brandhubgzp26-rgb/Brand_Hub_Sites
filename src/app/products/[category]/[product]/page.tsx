@@ -2,9 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, CheckCircle, Phone, MessageSquare } from "lucide-react";
 import { companyInfo } from "@/data/company";
-import { getPublicCategoryBySlug, getPublicProductBySlugOrId, getPublicProducts } from "@/lib/publicProducts";
+import { getPublicCategoryBySlug, getPublicProductBySlugOrId } from "@/lib/publicProducts";
 import InquiryForm from "@/components/InquiryForm";
 import ProductImageGallery from "@/components/ProductImageGallery";
+import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
 
 // ... (Metadata and Params logic remain the same)
 
@@ -15,6 +16,14 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
   const cat = await getPublicCategoryBySlug(category);
   const galleryImages = product.images?.length ? [product.image, ...product.images] : [product.image];
+  const whatsappText = encodeURIComponent(buildProductWhatsAppMessage({
+    name: product.name,
+    category: product.category,
+    description: product.description,
+    price: product.pricePerMeter,
+    specifications: product.specifications,
+    applications: product.applications,
+  }));
 
   return (
     <main className="bg-white">
@@ -83,7 +92,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
                   <a href={`tel:${companyInfo.contact.phoneHref}`} className="flex items-center justify-center gap-2 bg-gray-900 hover:bg-black text-white py-4 rounded-xl font-bold transition-all">
                     <Phone size={18} /> Call Now
                   </a>
-                  <a href={`https://wa.me/${companyInfo.contact.whatsapp}`} target="_blank" className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white py-4 rounded-xl font-bold transition-all">
+                  <a href={`https://wa.me/${companyInfo.contact.whatsapp}?text=${whatsappText}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white py-4 rounded-xl font-bold transition-all">
                     <MessageSquare size={18} /> WhatsApp
                   </a>
                 </div>
