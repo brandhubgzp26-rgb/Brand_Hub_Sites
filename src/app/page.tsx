@@ -82,6 +82,7 @@ export default async function HomePage() {
                   "Shirts, T-Shirts, Jeans, Trousers & Men's Accessories",
                   "Latest Fashion Trends at Competitive Prices",
                   "Genuine Products & Reliable Service",
+                  "Return and Replacement 10 Days Policy",
                   "Serving Ghazipur & Across Uttar Pradesh",
                 ].map((item) => (
                   <li
