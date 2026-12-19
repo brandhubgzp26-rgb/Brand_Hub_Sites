@@ -42,7 +42,19 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       }
     }
 
-    const category = await prisma.productCategory.update({ where: { id }, data });
+    const existingCategory = await prisma.productCategory.findUnique({ where: { id } });
+    if (!existingCategory) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
+    const category = await prisma.$transaction(async (transaction) => {
+      const updatedCategory = await transaction.productCategory.update({ where: { id }, data });
+      if (data.name && data.name !== existingCategory.name) {
+        await transaction.reel.updateMany({
+          where: { category: existingCategory.name },
+          data: { category: String(data.name) },
+        });
+      }
+      return updatedCategory;
+    });
     return NextResponse.json(category);
   } catch (error) {
     logServerError("api.categories.id.PUT", error);
@@ -61,7 +73,19 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
 
   const { id } = await params;
   try {
-    await prisma.productCategory.delete({ where: { id } });
+    await prisma.$transaction(async (transaction) => {
+      const category = await transaction.productCategory.findUnique({ where: { id } });
+      if (!category) return;
+
+      await transaction.productCategory.delete({ where: { id } });
+      const replacement = await transaction.productCategory.findFirst({
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+      });
+      await transaction.reel.updateMany({
+        where: { category: category.name },
+        data: { category: replacement?.name || "Uncategorized" },
+      });
+    });
     return NextResponse.json({ success: true });
   } catch (error) {
     logServerError("api.categories.id.DELETE", error);

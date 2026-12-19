@@ -19,11 +19,17 @@ type Reel = {
   isActive: boolean;
 };
 
+type ProductCategory = {
+  id: string;
+  name: string;
+  slug: string;
+};
+
 const emptyForm = {
   title: "",
   url: "",
   platform: "Instagram" as Reel["platform"],
-  category: "Casual Wear",
+  category: "",
   coverImage: "",
   isFeatured: false,
   sortOrder: 0,
@@ -33,6 +39,7 @@ const emptyForm = {
 export default function AdminReelsPage() {
   const router = useRouter();
   const [reels, setReels] = useState<Reel[]>([]);
+  const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [editId, setEditId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -47,10 +54,16 @@ export default function AdminReelsPage() {
         router.replace("/admin/login");
         return;
       }
-      const response = await fetch("/api/reels?admin=true");
-      const data = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(data?.error || "Unable to load reels.");
-      setReels(Array.isArray(data) ? data : []);
+      const [reelsResponse, categoriesResponse] = await Promise.all([
+        fetch("/api/reels?admin=true"),
+        fetch("/api/categories"),
+      ]);
+      const reelsData = await reelsResponse.json().catch(() => null);
+      const categoriesData = await categoriesResponse.json().catch(() => null);
+      if (!reelsResponse.ok) throw new Error(reelsData?.error || "Unable to load reels.");
+      if (!categoriesResponse.ok) throw new Error(categoriesData?.error || "Unable to load categories.");
+      setReels(Array.isArray(reelsData) ? reelsData : []);
+      setCategories(Array.isArray(categoriesData) ? categoriesData : []);
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Unable to load reels.");
     } finally {
@@ -67,11 +80,19 @@ export default function AdminReelsPage() {
           router.replace("/admin/login");
           return;
         }
-        const response = await fetch("/api/reels?admin=true");
-        const data = await response.json().catch(() => null);
+        const [reelsResponse, categoriesResponse] = await Promise.all([
+          fetch("/api/reels?admin=true"),
+          fetch("/api/categories"),
+        ]);
+        const [reelsData, categoriesData] = await Promise.all([
+          reelsResponse.json().catch(() => null),
+          categoriesResponse.json().catch(() => null),
+        ]);
         if (cancelled) return;
-        if (!response.ok) throw new Error(data?.error || "Unable to load reels.");
-        setReels(Array.isArray(data) ? data : []);
+        if (!reelsResponse.ok) throw new Error(reelsData?.error || "Unable to load reels.");
+        if (!categoriesResponse.ok) throw new Error(categoriesData?.error || "Unable to load categories.");
+        setReels(Array.isArray(reelsData) ? reelsData : []);
+        setCategories(Array.isArray(categoriesData) ? categoriesData : []);
       } catch (loadError) {
         if (!cancelled) setError(loadError instanceof Error ? loadError.message : "Unable to load reels.");
       } finally {
@@ -178,12 +199,12 @@ export default function AdminReelsPage() {
             </label>
             <label className="block">
               <span className="mb-1 block text-sm font-medium text-slate-700">Category *</span>
-              <select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="admin-input">
-                <option>Casual Wear</option>
-                <option>Formal Wear</option>
-                <option>Ethnic Wear</option>
-                <option>Accessories</option>
-                <option>Products</option>
+              <select required value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="admin-input">
+                <option value="">Select category</option>
+                {form.category && !categories.some((category) => category.name === form.category) && (
+                  <option value={form.category}>{form.category}</option>
+                )}
+                {categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}
               </select>
             </label>
             <label className="block">

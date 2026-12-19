@@ -1,10 +1,8 @@
 "use client";
 
-import { Play, ShoppingBag } from "lucide-react";
+import { Play } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-
-const filters = ["All Videos", "Instagram", "YouTube Shorts", "Products"];
 
 type Reel = {
   id: string;
@@ -14,6 +12,12 @@ type Reel = {
   category: string;
   coverImage: string;
   isFeatured: boolean;
+};
+
+type ProductCategory = {
+  id: string;
+  name: string;
+  slug: string;
 };
 
 function getInstagramEmbedUrl(url: string, autoplay = false) {
@@ -55,14 +59,27 @@ export default function ReelVersePage() {
   const [reels, setReels] = useState<Reel[]>([]);
   const [activeReel, setActiveReel] = useState<Reel | null>(null);
   const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState<ProductCategory[]>([]);
 
   useEffect(() => {
-    fetch("/api/reels")
-      .then((response) => (response.ok ? response.json() : []))
-      .then((data: Reel[]) => setReels(Array.isArray(data) ? data : []))
-      .catch(() => setReels([]))
+    Promise.all([
+      fetch("/api/reels"),
+      fetch("/api/categories"),
+    ])
+      .then(async ([reelsResponse, categoriesResponse]) => {
+        const reelsData: Reel[] = await reelsResponse.json().catch(() => []);
+        const categoriesData: ProductCategory[] = await categoriesResponse.json().catch(() => []);
+        setReels(reelsResponse.ok && Array.isArray(reelsData) ? reelsData : []);
+        setCategories(categoriesResponse.ok && Array.isArray(categoriesData) ? categoriesData : []);
+      })
+      .catch(() => {
+        setReels([]);
+        setCategories([]);
+      })
       .finally(() => setLoading(false));
   }, []);
+
+  const filters = ["All Videos", "Instagram", "YouTube Shorts", ...categories.map((category) => category.name)];
 
   const visibleReels =
     activeFilter === "All Videos"
@@ -112,7 +129,6 @@ export default function ReelVersePage() {
                   : "border border-gray-200 bg-white text-gray-600 hover:border-accent hover:text-accent"
               }`}
             >
-              {filter === "Products" && <ShoppingBag size={16} />}
               {filter}
             </button>
           ))}

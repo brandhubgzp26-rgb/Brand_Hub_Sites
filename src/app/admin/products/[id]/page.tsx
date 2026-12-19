@@ -236,7 +236,7 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
             </Field>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Field label="Price Per Meter"><input value={form.pricePerMeter} onChange={(event) => setForm({ ...form, pricePerMeter: event.target.value })} placeholder="₹ 1800" className="admin-input" /></Field>
+            <Field label="Price"><input value={form.pricePerMeter} onChange={(event) => setForm({ ...form, pricePerMeter: event.target.value })} placeholder="₹ 1800" className="admin-input" /></Field>
             <div className="flex flex-wrap items-end gap-5 pb-2">
               <Toggle label="Featured" checked={form.isFeatured} onChange={(checked) => setForm({ ...form, isFeatured: checked })} />
               <Toggle label="New Arrival" checked={form.isNewArrival} onChange={(checked) => setForm({ ...form, isNewArrival: checked })} />
