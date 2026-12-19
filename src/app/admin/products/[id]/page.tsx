@@ -257,8 +257,8 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
         <section className="border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <h2 className="mb-4 text-lg font-semibold text-slate-950">More Details</h2>
           <div className="grid gap-4 lg:grid-cols-2">
-            <Field label="Key Details"><textarea rows={8} value={form.specificationText} onChange={(event) => setForm({ ...form, specificationText: event.target.value })} placeholder={"Colour: Black/Red \nDesign: stylish\nMaintenance: Easy to clean and maintain"} className="admin-input resize-none" /></Field>
-            <Field label="Applications"><textarea rows={8} value={form.applicationsText} onChange={(event) => setForm({ ...form, applicationsText: event.target.value })} placeholder={"Retail & Showrooms\nConference & Meeting Rooms\nOffice & Corporate Spaces"} className="admin-input resize-none" /></Field>
+            <Field label="Product Details"><textarea rows={8} value={form.specificationText} onChange={(event) => setForm({ ...form, specificationText: event.target.value })} placeholder={"Colour: Black/Red \nDesign: stylish\nMaintenance: Easy to clean and maintain"} className="admin-input resize-none" /></Field>
+            <Field label="Suitable For"><textarea rows={8} value={form.applicationsText} onChange={(event) => setForm({ ...form, applicationsText: event.target.value })} placeholder={"Retail & Showrooms\nConference & Meeting Rooms\nOffice & Corporate Spaces"} className="admin-input resize-none" /></Field>
           </div>
         </section>
 

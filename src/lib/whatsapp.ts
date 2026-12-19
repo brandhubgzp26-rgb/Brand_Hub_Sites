@@ -35,7 +35,7 @@ export function buildProductWhatsAppMessage({
     }
   }
   if (applications?.length) {
-    lines.push(`Applications: ${applications.join(", ")}`);
+    lines.push(`Suitable For: ${applications.join(", ")}`);
   }
 
   lines.push("", "Please share availability and current pricing.");

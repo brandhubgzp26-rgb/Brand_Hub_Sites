@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
               {product.specifications && (
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 mb-4 border-b pb-2">Technical Specifications</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 mb-4 border-b pb-2">Product Details</h3>
                   <div className="bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
                     {Object.entries(product.specifications).map(([key, value], i) => (
                       <div key={key} className={`grid grid-cols-[140px_1fr] ${i > 0 ? "border-t border-gray-100" : ""}`}>
@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
                 {product.applications && (
                   <div>
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">Applications</h3>
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">Suitable For</h3>
                     <div className="flex flex-wrap gap-2">
                       {product.applications.map((app) => (
                         <span key={app} className="inline-flex items-center gap-2 bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-2 rounded-lg">
