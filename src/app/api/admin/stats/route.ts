@@ -10,7 +10,7 @@ export async function GET() {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
-    const [productCount, categoryCount, brandCount, blogCount, reelCount, totalInquiries, unreadInquiries, recentInquiries, categoriesWithCounts] = await Promise.all([
+    const [productCount, categoryCount, brandCount, blogCount, reelCount, totalInquiries, unreadInquiries, recentInquiries, categoriesWithCounts, customerCount, orderCount, pendingOrders] = await Promise.all([
       prisma.product.count({ where: { isActive: true } }),
       prisma.productCategory.count(),
       prisma.brand.count().catch((error: unknown) => {
@@ -26,6 +26,9 @@ export async function GET() {
         select: { name: true, _count: { select: { products: true } } },
         orderBy: { sortOrder: "asc" },
       }),
+      prisma.user.count(),
+      prisma.order.count(),
+      prisma.order.count({ where: { status: { notIn: ["delivered", "cancelled"] } } }),
     ]);
 
     return NextResponse.json({
@@ -34,6 +37,8 @@ export async function GET() {
       brands: brandCount,
       blogs: blogCount,
       reels: reelCount,
+      customers: customerCount,
+      orders: { total: orderCount, pending: pendingOrders },
       inquiries: { total: totalInquiries, unread: unreadInquiries },
       recentInquiries,
       categoriesWithCounts: categoriesWithCounts.map((c) => ({ name: c.name, products: c._count.products })),

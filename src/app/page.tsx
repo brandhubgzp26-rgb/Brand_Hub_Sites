@@ -29,6 +29,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import categoryStyles from "./products/category-cards.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -61,64 +62,53 @@ export default async function HomePage() {
   return (
     <main>
       {/* ==================== HERO SECTION ==================== */}
-      <section className="page-hero-background relative overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-            {/* LEFT: Headline + USPs (Placement Preserved) */}
-            <div className="text-white pt-2 sm:pt-4">
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-sm mb-6 text-white font-medium">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#082b66_0%,#0b3d91_68%,#09285a_100%)]">
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
+          <div className="grid min-h-[600px] grid-cols-1 items-center gap-8 py-8 md:grid-cols-[52%_48%] md:gap-3 xl:grid-cols-[46%_54%] xl:gap-4 xl:py-9">
+            <div className="hero-blend-panel relative mx-auto aspect-[8/5] w-full max-w-[800px] overflow-hidden bg-[#0b3d91] md:col-start-2 md:row-start-1">
+              <Image
+                src="/images/brand-hub-right-panel.png"
+                alt="Brand Hub men's clothing display"
+                fill
+                priority
+                sizes="(min-width: 1280px) 54vw, 100vw"
+                className="object-contain object-center"
+              />
+            </div>
+
+            <div className="flex w-full max-w-[700px] flex-col justify-center text-white md:col-start-1 md:row-start-1 md:pr-2 xl:pr-4">
+              <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-sm font-semibold backdrop-blur-md">
                 <Award size={16} className="text-accent" />
                 <span>Men&apos;s Clothing in Ghazipur</span>
               </div>
-              <h1 className="max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl xl:text-5xl">
-                <span className="block lg:whitespace-nowrap">Your Trusted Men&apos;s Clothing</span>
-                <span className="block lg:whitespace-nowrap"><span className="text-accent">Store &amp; Fashion Store</span></span>
-                <span className="block text-accent lg:whitespace-nowrap">in Ghazipur</span>
+
+              <h1 className="max-w-[620px] text-[2.25rem] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[2.75rem] md:text-[2rem] xl:text-[3rem]">
+                <span className="block">Your Trusted Men&apos;s Clothing</span>
+                <span className="block text-accent">Store &amp; Fashion Store</span>
+                <span className="block text-accent">in Ghazipur</span>
               </h1>
-              <ul className="space-y-3 mb-8">
+
+              <ul className="mt-6 grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
                 {[
                   "Premium Quality Men's Clothing from Trusted Brands",
                   "Casual Wear, Formal Wear & Ethnic Wear",
                   "Shirts, T-Shirts, Jeans, Trousers & Men's Accessories",
                   "Latest Fashion Trends at Competitive Prices",
-                  "Genuine Products & Reliable Service",
-                  "Return and Replacement 10 Days Policy",
-                  "Serving Ghazipur & Across Uttar Pradesh",
                 ].map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 text-gray-100 font-medium"
+                    className="flex items-start gap-2.5 text-[13px] font-medium leading-5 text-white/90 sm:text-sm"
                   >
-                    <CheckCircle size={20} className="text-accent shrink-0" />
+                    <CheckCircle size={18} className="mt-0.5 shrink-0 text-accent" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
 
-            {/* RIGHT: Quick Enquiry Form + buttons (Placement Preserved) */}
-            <div>
-              <div className="bg-white/90 backdrop-blur-xl border border-white/20 shadow-2xl p-5 sm:p-7 rounded-3xl">
-                <div className="mb-5">
-                  <h2 className="text-xl font-bold text-gray-900">
-                    Get a Free Quote
-                  </h2>
-                  <p className="text-gray-600 text-sm mt-1">
-                    Fill in your requirement and we&apos;ll respond within 2
-                    hours.
-                  </p>
-                </div>
-                <InquiryForm compact />
-                <p className="text-center text-xs text-gray-400 mt-4 uppercase tracking-wider font-medium">
-                  Privacy Protected
-                </p>
-              </div>
-
-              {/* Quick Contact Buttons (Placement Preserved) */}
-              <div className="flex flex-wrap gap-2 sm:gap-3 mt-6">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href={`tel:${companyInfo.contact.phoneHref}`}
-                  className="order-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 sm:px-6 py-3 rounded-xl text-sm font-bold transition-all flex-1 sm:flex-none shadow-lg shadow-primary/20"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-black/10 transition-all hover:bg-primary-dark"
                 >
                   <Phone size={16} /> Call Now
                 </a>
@@ -126,7 +116,7 @@ export default async function HomePage() {
                   href={`https://wa.me/${companyInfo.contact.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="order-2 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1eb858] text-white px-5 sm:px-6 py-3 rounded-xl text-sm font-bold transition-all flex-1 sm:flex-none shadow-lg shadow-[#25D366]/20"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-black/10 transition-all hover:bg-[#1eb858]"
                 >
                   <svg
                     width="16"
@@ -140,19 +130,18 @@ export default async function HomePage() {
                 </a>
                 <Link
                   href="/products"
-                  className="order-3 inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-black text-white px-5 sm:px-6 py-3 rounded-xl text-sm font-bold transition-all shadow-lg w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white px-5 py-3 text-sm font-bold text-primary shadow-lg transition-all hover:bg-gray-100"
                 >
                   View Products <ArrowRight size={16} />
                 </Link>
               </div>
 
-              {/* Rating badges (Placement Preserved) */}
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-5 bg-white/60 p-3 rounded-xl backdrop-blur-sm border border-white">
+              <div className="mt-5 flex w-fit flex-wrap items-center gap-4 rounded-lg border border-white/20 bg-white px-4 py-2.5 text-gray-900 shadow-xl sm:gap-6">
                 <a
                   href={companyInfo.social.indiamart}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:opacity-70 transition-opacity"
+                  className="flex items-center gap-2 transition-opacity hover:opacity-70"
                 >
                   <div className="flex text-amber-400">
                     {[1, 2, 3, 4].map((s) => (
@@ -160,11 +149,11 @@ export default async function HomePage() {
                     ))}
                     <Star size={16} className="text-gray-300" />
                   </div>
-                  <span className="text-gray-900 text-sm font-bold">
+                  <span className="text-sm font-bold">
                     4.0 on Social Portal
                   </span>
                 </a>
-                <div className="text-gray-900 text-sm font-bold flex items-center gap-1">
+                <div className="flex items-center gap-1 text-sm font-bold">
                   <Factory size={14} /> Since 2022
                 </div>
               </div>
@@ -232,12 +221,31 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((cat) => (
               <div
                 key={cat.slug}
-                className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col"
+                className={`${categoryStyles.snakeCard} group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:shadow-2xl`}
               >
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                >
+                  <rect
+                    className={categoryStyles.snakePath}
+                    x="1"
+                    y="1"
+                    width="98"
+                    height="98"
+                    rx="4"
+                    fill="none"
+                    stroke="#111827"
+                    strokeWidth="0.5"
+                    strokeDasharray="36 349"
+                  />
+                </svg>
                 <Link
                   href={`/products/${cat.slug}`}
                   className="relative block h-60 overflow-hidden bg-gray-50"
@@ -246,7 +254,7 @@ export default async function HomePage() {
                     src={cat.image}
                     alt={cat.name}
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover scale-125"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
@@ -333,6 +341,12 @@ export default async function HomePage() {
                       New
                     </span>
                   </div>
+                  <div className="absolute top-4 right-4">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      In Stock
+                    </span>
+                  </div>
                 </Link>
 
                 <div className="p-4 sm:p-5 flex flex-col flex-1">
@@ -406,6 +420,12 @@ export default async function HomePage() {
                   <div className="absolute top-4 left-4">
                     <span className="bg-primary text-white text-[10px] font-extrabold px-3 py-1 rounded-full tracking-widest uppercase">
                       Featured
+                    </span>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      In Stock
                     </span>
                   </div>
                 </Link>

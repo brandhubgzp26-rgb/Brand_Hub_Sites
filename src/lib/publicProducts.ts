@@ -1,5 +1,6 @@
 import { categories as fallbackCategories, products as fallbackProducts, type Product, type ProductCategory } from "@/data/products";
 import { markPublicDbAvailable, markPublicDbUnavailable, shouldSkipPublicDbRead } from "@/lib/dbHealth";
+import { FALLBACK_PRODUCT_IMAGE } from "@/lib/productImages";
 
 type PrismaClientInstance = typeof import("@/lib/db")["prisma"];
 
@@ -23,6 +24,7 @@ type DatabaseProduct = {
   pricePerMeter?: string | null;
   specifications: string;
   applications: string;
+  sizes: string;
   image: string;
   images: string;
   isNewArrival: boolean;
@@ -33,6 +35,7 @@ type DatabaseProduct = {
 };
 
 export type PublicProduct = Product & {
+  databaseId?: string;
   slug: string;
   pricePerMeter?: string;
   isFeatured?: boolean;
@@ -46,8 +49,6 @@ export type PublicProductCategory = ProductCategory & {
   createdAt?: Date;
   updatedAt?: Date;
 };
-
-const fallbackImage = "/images/projects/WhatsApp Image 2026-04-17 at 12.17.27 PM.jpeg";
 
 function parseJsonObject(value: string): Record<string, string> {
   try {
@@ -75,10 +76,11 @@ function parseJsonArray(value: string): string[] {
 
 function normalizeProduct(product: DatabaseProduct): PublicProduct {
   const images = parseJsonArray(product.images);
-  const primaryImage = product.image || images[0] || fallbackImage;
+  const primaryImage = product.image || images[0] || FALLBACK_PRODUCT_IMAGE;
 
   return {
     id: product.slug,
+    databaseId: product.id,
     slug: product.slug,
     name: product.name,
     category: product.category.name,
@@ -87,6 +89,7 @@ function normalizeProduct(product: DatabaseProduct): PublicProduct {
     pricePerMeter: product.pricePerMeter?.trim() || undefined,
     specifications: parseJsonObject(product.specifications),
     applications: parseJsonArray(product.applications),
+    sizes: parseJsonArray(product.sizes),
     image: primaryImage,
     images: images.length > 0 ? images : [primaryImage],
     isNewArrival: product.isNewArrival,
@@ -102,7 +105,7 @@ function normalizeCategory(category: DatabaseCategory): PublicProductCategory {
     slug: category.slug,
     name: category.name,
     description: category.description,
-    image: category.image || fallbackImage,
+    image: category.image || FALLBACK_PRODUCT_IMAGE,
     productCount: category.products?.length ?? 0,
     sortOrder: category.sortOrder,
     createdAt: category.createdAt,

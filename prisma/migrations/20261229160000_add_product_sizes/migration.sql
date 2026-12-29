@@ -1,0 +1,1 @@
+ALTER TABLE "Product" ADD COLUMN "sizes" TEXT NOT NULL DEFAULT '[]';

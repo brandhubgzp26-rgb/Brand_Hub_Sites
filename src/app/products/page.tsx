@@ -3,6 +3,7 @@ import { getPublicCategories, getPublicNewArrivals } from "@/lib/publicProducts"
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import styles from "./category-cards.module.css";
 
 export const metadata = {
   title: "Products - Brand Hub",
@@ -42,9 +43,28 @@ export default async function ProductsPage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-gray-900 mb-12">Product Categories</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categories.map((cat) => (
-              <div key={cat.slug} className="group bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all">
+              <div key={cat.slug} className={`${styles.snakeCard} group bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all`}>
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                >
+                  <rect
+                    className={styles.snakePath}
+                    x="1"
+                    y="1"
+                    width="98"
+                    height="98"
+                    rx="4"
+                    fill="none"
+                    stroke="#111827"
+                    strokeWidth="0.5"
+                    strokeDasharray="36 349"
+                  />
+                </svg>
                 <Link href={`/products/${cat.slug}`} className="relative block h-64 overflow-hidden bg-gray-50">
                   <Image src={cat.image} alt={cat.name} fill className="object-contain" />
                 </Link>
@@ -78,6 +98,10 @@ export default async function ProductsPage() {
                 <Link href={`/products/${product.categorySlug}/${product.id}`} className="relative mb-4 block h-48 overflow-hidden rounded-lg bg-gray-50">
                   <Image src={product.image} alt={product.name} fill className="object-contain" />
                   <span className="absolute top-2 left-2 bg-accent text-white text-[10px] font-bold px-2 py-1 rounded">NEW</span>
+                  <span className="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 shadow-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    In Stock
+                  </span>
                 </Link>
                 <Link href={`/products/${product.categorySlug}/${product.id}`} className="font-bold text-gray-900 text-sm mb-4 block hover:text-accent transition-colors">
                   {product.name}

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { DATABASE_UNAVAILABLE_MESSAGE, isDatabaseUnavailableError, jsonError, logServerError } from "@/lib/api";
+import { parseProductSizes } from "@/lib/productSizes";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -60,6 +61,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const data = await req.json();
+    const sizes = parseProductSizes(data.sizes);
+    if (!sizes.length) return jsonError("Select at least one available size.", 400);
     const product = await prisma.product.create({
       data: {
         slug: data.slug,
@@ -68,6 +71,7 @@ export async function POST(req: NextRequest) {
         pricePerMeter: data.pricePerMeter || "",
         specifications: JSON.stringify(data.specifications || {}),
         applications: JSON.stringify(data.applications || []),
+        sizes: JSON.stringify(sizes),
         image: data.image || "",
         images: JSON.stringify(data.images || (data.image ? [data.image] : [])),
         isNewArrival: data.isNewArrival || false,

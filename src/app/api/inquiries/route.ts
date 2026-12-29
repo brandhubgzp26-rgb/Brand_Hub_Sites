@@ -1,5 +1,5 @@
 import { DATABASE_UNAVAILABLE_MESSAGE, isDatabaseUnavailableError, jsonError, logServerError } from "@/lib/api";
-import { getSession } from "@/lib/auth";
+import { getCustomerSession, getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { sendInquiryEmails } from "@/lib/email";
 import { checkRateLimit, getClientIdentifier } from "@/lib/rateLimit";
@@ -7,7 +7,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const customerSession = session ? null : await getCustomerSession();
+  if (!session && !customerSession) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { searchParams } = new URL(req.url);
@@ -18,7 +19,14 @@ export async function GET(req: NextRequest) {
     const page = Math.max(1, Number.parseInt(pageParam || "1", 10) || 1);
     const pageSize = Math.min(50, Math.max(1, Number.parseInt(pageSizeParam || "10", 10) || 10));
 
-    const where: Record<string, unknown> = {};
+    const where: Record<string, unknown> = customerSession
+      ? {
+          OR: [
+            { userId: customerSession.id },
+            { userId: null, email: { equals: customerSession.email, mode: "insensitive" } },
+          ],
+        }
+      : {};
     if (isRead === "true") where.isRead = true;
     if (isRead === "false") where.isRead = false;
 
@@ -53,6 +61,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
+    const customerSession = await getCustomerSession();
+    const email = typeof data.email === "string" ? data.email.trim().slice(0, 200) : "";
     const clientIdentifier = getClientIdentifier(req);
     const ipLimit = checkRateLimit({ key: `inquiry:ip:${clientIdentifier}`, limit: 8, windowMs: 15 * 60 * 1000 });
 
@@ -69,11 +79,11 @@ export async function POST(req: NextRequest) {
 
     // Basic validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (data.email && !emailRegex.test(data.email)) {
+    if (email && !emailRegex.test(email)) {
       return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
     }
 
-    const contactKey = String(data.email || data.phone || "").toLowerCase().replace(/\s+/g, "");
+    const contactKey = String(email || data.phone || "").toLowerCase().replace(/\s+/g, "");
     if (contactKey) {
       const contactLimit = checkRateLimit({ key: `inquiry:contact:${contactKey}`, limit: 5, windowMs: 60 * 60 * 1000 });
       if (!contactLimit.allowed) {
@@ -86,7 +96,7 @@ export async function POST(req: NextRequest) {
 
     const emailData = {
       name: data.name,
-      email: data.email || "",
+      email,
       phone: data.phone,
       company: data.company,
       message: data.message || "",
@@ -100,10 +110,18 @@ export async function POST(req: NextRequest) {
     let inquiryId: string | null = null;
     let dbFailed = false;
     try {
+      const matchedCustomer = customerSession
+        ? null
+        : email
+          ? await prisma.user.findFirst({
+              where: { email: { equals: email, mode: "insensitive" }, emailVerified: true, isActive: true },
+              select: { id: true },
+            })
+          : null;
       const inquiry = await prisma.inquiry.create({
         data: {
           name: data.name.slice(0, 200),
-          email: (data.email || "").slice(0, 200),
+          email,
           phone: data.phone.slice(0, 20),
           company: (data.company || "").slice(0, 200),
           message: (data.message || "").slice(0, 2000),
@@ -111,6 +129,7 @@ export async function POST(req: NextRequest) {
           productId: data.productId || null,
           productName: (data.productName || "").slice(0, 200),
           source: data.source || "website",
+          userId: customerSession?.id || matchedCustomer?.id || null,
         },
       });
       inquiryId = inquiry.id;

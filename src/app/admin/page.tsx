@@ -1,7 +1,7 @@
 "use client";
 
 import AdminShell from "@/components/admin/AdminShell";
-import { BookOpenText, FolderTree, Inbox, Package, PlayCircle, Tag, TrendingUp } from "lucide-react";
+import { BookOpenText, FolderTree, Inbox, Package, PlayCircle, Tag, TrendingUp, Users, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -28,6 +28,8 @@ interface Stats {
   brands: number;
   blogs: number;
   reels: number;
+  customers: number;
+  orders: { total: number; pending: number };
   inquiries: { total: number; unread: number };
   recentInquiries: Inquiry[];
   categoriesWithCounts?: CategoryCount[];
@@ -92,6 +94,8 @@ export default function AdminDashboard() {
     { label: "Blog Posts", value: stats?.blogs ?? 0, icon: BookOpenText, tone: "bg-emerald-50 text-emerald-700", href: "/admin/blogs" },
     { label: "ReelVerse", value: stats?.reels ?? 0, icon: PlayCircle, tone: "bg-purple-50 text-purple-700", href: "/admin/reels" },
     { label: "Unread Inquiries", value: stats?.inquiries.unread ?? 0, icon: Inbox, tone: "bg-amber-50 text-amber-700", href: "/admin/inquiries" },
+    { label: "Orders to Fulfil", value: stats?.orders.pending ?? 0, icon: ShoppingBag, tone: "bg-rose-50 text-rose-700", href: "/admin/orders" },
+    { label: "Customers", value: stats?.customers ?? 0, icon: Users, tone: "bg-indigo-50 text-indigo-700", href: "/admin/customers" },
   ];
 
   return (
@@ -105,7 +109,7 @@ export default function AdminDashboard() {
       }
     >
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-8">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div key={item} className="h-32 animate-pulse border border-slate-200 bg-white" />
           ))}
@@ -114,7 +118,7 @@ export default function AdminDashboard() {
         <div className="border border-red-200 bg-red-50 px-5 py-6 text-sm font-medium text-red-700">{error}</div>
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-8">
             {statCards.map((card) => {
               const Icon = card.icon;
               return (

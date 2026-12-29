@@ -37,6 +37,23 @@ export async function getSession(): Promise<{ id: string; email: string } | null
   return verifyToken(token);
 }
 
+export function signCustomerToken(payload: { id: string; email: string }): string {
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: "7d" });
+}
+
+export async function getCustomerSession(): Promise<{ id: string; email: string } | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("customer_token")?.value;
+  if (!token) return null;
+  return verifyToken(token);
+}
+
+export async function requireCustomerAuth(): Promise<{ id: string; email: string }> {
+  const session = await getCustomerSession();
+  if (!session) throw new Error("Unauthorized");
+  return session;
+}
+
 export async function requireAuth(): Promise<{ id: string; email: string }> {
   const session = await getSession();
   if (!session) throw new Error("Unauthorized");

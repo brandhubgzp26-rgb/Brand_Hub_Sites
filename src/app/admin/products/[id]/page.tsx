@@ -5,6 +5,7 @@ import { use, useEffect, useState } from "react";
 import AdminShell from "@/components/admin/AdminShell";
 import ImageUpload from "@/components/ImageUpload";
 import MultiImageUpload from "@/components/MultiImageUpload";
+import { PRODUCT_SIZE_OPTIONS, parseProductSizes } from "@/lib/productSizes";
 
 interface Category {
   id: string;
@@ -97,6 +98,7 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
     pricePerMeter: "",
     specificationText: "",
     applicationsText: "",
+    sizes: [] as string[],
     image: "",
     categoryId: "",
     isFeatured: false,
@@ -147,6 +149,7 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
               pricePerMeter: String(product.pricePerMeter || ""),
               specificationText: specificationTextFromValue(product.specifications),
               applicationsText: applicationsTextFromValue(product.applications),
+              sizes: parseProductSizes(product.sizes),
               image: String(product.image || ""),
               categoryId: String(product.categoryId || ""),
               isFeatured: Boolean(product.isFeatured),
@@ -177,6 +180,10 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!form.sizes.length) {
+      alert("Select at least one available size.");
+      return;
+    }
     setSaving(true);
 
     const slug = form.slug || form.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -187,6 +194,7 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
       pricePerMeter: form.pricePerMeter.trim(),
       specifications: parseSpecificationText(form.specificationText),
       applications: parseApplicationsText(form.applicationsText),
+      sizes: form.sizes,
       image: form.image,
       images: form.images.length > 0 ? form.images : form.image ? [form.image] : [],
       categoryId: form.categoryId,
@@ -251,6 +259,32 @@ export default function AdminProductForm({ params }: { params: Promise<{ id: str
           <div className="grid gap-5 lg:grid-cols-2">
             <ImageUpload folder="products" currentImage={form.image} onImageSelect={(url) => setForm({ ...form, image: url, images: form.images.length > 0 ? form.images : url ? [url] : [] })} label="Main Image" />
             <MultiImageUpload folder="products" currentImages={form.images} onImagesSelect={(urls) => setForm({ ...form, images: urls, image: form.image || urls[0] || "" })} label="Gallery Images" />
+          </div>
+        </section>
+
+        <section className="border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-lg font-semibold text-slate-950">Available Sizes</h2>
+          <p className="mt-1 text-sm text-slate-500">Choose the sizes customers can select for this product.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {PRODUCT_SIZE_OPTIONS.map((size) => {
+              const checked = form.sizes.includes(size);
+              return (
+                <label key={size} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition ${checked ? "border-primary bg-primary/5 text-primary" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(event) => setForm((current) => ({
+                      ...current,
+                      sizes: event.target.checked
+                        ? parseProductSizes([...current.sizes, size])
+                        : current.sizes.filter((selectedSize) => selectedSize !== size),
+                    }))}
+                    className="h-4 w-4 accent-primary"
+                  />
+                  {size}
+                </label>
+              );
+            })}
           </div>
         </section>
 

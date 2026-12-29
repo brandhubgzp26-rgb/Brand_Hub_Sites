@@ -35,9 +35,10 @@ export function isDatabaseUnavailableError(error: unknown) {
 
 function getSafeErrorSummary(error: unknown) {
   if (error && typeof error === "object") {
-    const value = error as { name?: unknown; code?: unknown; clientVersion?: unknown };
+    const value = error as { name?: unknown; message?: unknown; code?: unknown; clientVersion?: unknown };
     return {
       name: typeof value.name === "string" ? value.name : "Error",
+      message: typeof value.message === "string" ? value.message : undefined,
       code: typeof value.code === "string" ? value.code : undefined,
       clientVersion: typeof value.clientVersion === "string" ? value.clientVersion : undefined,
     };

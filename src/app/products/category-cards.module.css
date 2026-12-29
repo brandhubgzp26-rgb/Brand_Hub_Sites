@@ -1,0 +1,21 @@
+@keyframes categorySnake {
+  to {
+    stroke-dashoffset: -385;
+  }
+}
+
+.snakeCard {
+  position: relative;
+  isolation: isolate;
+}
+
+.snakePath {
+  animation: categorySnake 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snakePath {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

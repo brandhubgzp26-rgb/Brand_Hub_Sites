@@ -6,6 +6,8 @@ import { getPublicCategoryBySlug, getPublicProductBySlugOrId } from "@/lib/publi
 import InquiryForm from "@/components/InquiryForm";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
+import AddToCartButton from "@/components/AddToCartButton";
+import { ProductImageSelectionProvider } from "@/components/ProductImageSelection";
 
 // ... (Metadata and Params logic remain the same)
 
@@ -16,6 +18,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
   const cat = await getPublicCategoryBySlug(category);
   const galleryImages = product.images?.length ? [product.image, ...product.images] : [product.image];
+  const displayPrice = product.pricePerMeter?.replace(/\s*per\s+meter\b/gi, "").trim();
   const whatsappText = encodeURIComponent(buildProductWhatsAppMessage({
     name: product.name,
     category: product.category,
@@ -41,6 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">
+          <ProductImageSelectionProvider initialImage={product.image}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
             
             {/* Left: Gallery & Specs */}
@@ -67,12 +71,14 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
               <div className="space-y-6">
                 <p className="text-gray-600 text-lg leading-relaxed">{product.description}</p>
 
-                {product.pricePerMeter && (
+                {displayPrice && (
                   <div className="bg-accent/5 border border-accent/10 p-5 rounded-xl">
                     <span className="text-xs font-bold uppercase tracking-wider text-accent">Best Price</span>
-                    <div className="text-3xl font-bold text-gray-900 mt-1">{product.pricePerMeter}</div>
+                    <div className="text-3xl font-bold text-gray-900 mt-1">{displayPrice}</div>
                   </div>
                 )}
+
+                <AddToCartButton product={{ databaseId: product.databaseId, name: product.name, image: product.image, pricePerMeter: product.pricePerMeter || "", sizes: product.sizes || [] }} />
 
                 {product.applications && (
                   <div>
@@ -104,6 +110,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
               </div>
             </div>
           </div>
+          </ProductImageSelectionProvider>
         </div>
       </section>
     </main>

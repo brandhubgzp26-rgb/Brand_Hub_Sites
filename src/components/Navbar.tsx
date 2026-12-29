@@ -2,10 +2,12 @@
 
 import useCategoryLinks from "@/components/useCategoryLinks";
 import { companyInfo } from "@/data/company";
-import { ChevronDown, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Menu, Phone, Search, ShoppingCart, User, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import CustomerAuthModal from "@/components/CustomerAuthModal";
+import { readShoppingCart } from "@/lib/shoppingCart";
 
 type SearchProduct = {
   id: string;
@@ -31,7 +33,36 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchProducts, setSearchProducts] = useState<SearchProduct[]>([]);
+  const [customer, setCustomer] = useState<{ name: string; email: string } | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const productLinks = useCategoryLinks();
+
+  useEffect(() => {
+    const loadCustomer = () => {
+    fetch("/api/user/me")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setCustomer(data?.authenticated ? data.user : null))
+      .catch(() => setCustomer(null));
+    };
+    loadCustomer();
+    window.addEventListener("customer-session-changed", loadCustomer);
+    return () => window.removeEventListener("customer-session-changed", loadCustomer);
+  }, []);
+
+  useEffect(() => {
+    const updateCartCount = () => setCartCount(readShoppingCart().reduce((sum, item) => sum + item.quantity, 0));
+    const timer = window.setTimeout(updateCartCount, 0);
+    window.addEventListener("brandhub-cart-changed", updateCartCount);
+    window.addEventListener("storage", updateCartCount);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("brandhub-cart-changed", updateCartCount);
+      window.removeEventListener("storage", updateCartCount);
+    };
+  }, []);
 
   useEffect(() => {
     if (!searchOpen || searchProducts.length > 0) return;
@@ -45,6 +76,17 @@ export default function Navbar() {
   const filteredProducts = searchProducts
     .filter((product) => `${product.name} ${product.category.name}`.toLowerCase().includes(searchQuery.trim().toLowerCase()))
     .slice(0, 6);
+
+  const openAuth = (mode: "login" | "register") => {
+    setAuthMode(mode);
+    setAuthOpen(true);
+  };
+
+  const logoutCustomer = async () => {
+    await fetch("/api/user/logout", { method: "POST" });
+    setCustomer(null);
+    setAccountMenuOpen(false);
+  };
 
   return (
     <>
@@ -161,6 +203,10 @@ export default function Navbar() {
 
       {/* CTA + Mobile Toggle */}
       <div className="flex items-center gap-4">
+        <Link href="/cart" className="relative flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:border-accent hover:text-accent" aria-label={`Shopping cart${cartCount ? `, ${cartCount} items` : ""}`}>
+          <ShoppingCart size={20} />
+          {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">{cartCount > 99 ? "99+" : cartCount}</span>}
+        </Link>
         <button
           type="button"
           onClick={() => { setSearchOpen((open) => !open); setMobileOpen(false); }}
@@ -169,6 +215,32 @@ export default function Navbar() {
         >
           {searchOpen ? <X size={20} /> : <Search size={20} />}
         </button>
+        {customer ? (
+          <div className="relative hidden md:block">
+            <button type="button" onClick={() => setAccountMenuOpen((open) => !open)} className="flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 text-sm font-bold text-gray-700 shadow-sm transition hover:border-accent hover:text-accent" title={customer.name}>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs text-white">{customer.name.charAt(0).toUpperCase()}</span>
+              <span className="max-w-24 truncate">{customer.name.split(" ")[0]}</span>
+              <ChevronDown size={14} className={`transition ${accountMenuOpen ? "rotate-180" : ""}`} />
+            </button>
+            {accountMenuOpen && (
+              <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
+                <div className="border-b border-slate-100 px-3 py-3"><p className="truncate text-sm font-bold text-slate-900">{customer.name}</p><p className="mt-0.5 truncate text-xs text-slate-500">{customer.email}</p></div>
+                <Link href="/dashboard" onClick={() => setAccountMenuOpen(false)} className="mt-1 block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-primary">My dashboard</Link>
+                <Link href="/profile" onClick={() => setAccountMenuOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-primary">Profile settings</Link>
+                <button type="button" onClick={logoutCustomer} className="mt-1 w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-red-600 hover:bg-red-50">Logout</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => openAuth("login")}
+            className="hidden h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-4 text-sm font-bold text-gray-700 shadow-sm transition hover:border-accent hover:text-accent md:flex"
+          >
+            <User size={18} />
+            Login
+          </button>
+        )}
         <Link
           href="/contact"
           className="hidden md:flex bg-accent hover:bg-accent-dark text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg shadow-accent/20"
@@ -193,6 +265,14 @@ export default function Navbar() {
         <Search size={18} className="mr-3 text-gray-400" />
         <input value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Search men's clothing..." className="min-w-0 flex-1 bg-transparent text-sm outline-none" aria-label="Search men's clothing" />
       </div>
+      {customer ? (
+        <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50 rounded-lg"><User size={18} />My account</Link>
+      ) : (
+        <div className="grid grid-cols-2 gap-2 px-4 pb-2">
+          <button type="button" onClick={() => { setMobileOpen(false); openAuth("login"); }} className="rounded-lg border border-gray-200 px-3 py-3 text-center text-sm font-bold">Login</button>
+          <button type="button" onClick={() => { setMobileOpen(false); openAuth("register"); }} className="rounded-lg bg-gray-900 px-3 py-3 text-center text-sm font-bold text-white">Register</button>
+        </div>
+      )}
       {navLinks.map((link) => (
         <div key={link.label}>
           <Link
@@ -217,6 +297,16 @@ export default function Navbar() {
     </div>
   )}
 </nav>
+      <CustomerAuthModal
+        key={`${authMode}-${authOpen}`}
+        open={authOpen}
+        initialMode={authMode}
+        onClose={() => setAuthOpen(false)}
+        onAuthenticated={() => {
+          setAuthOpen(false);
+          window.location.assign("/dashboard");
+        }}
+      />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { DATABASE_UNAVAILABLE_MESSAGE, isDatabaseUnavailableError, jsonError, logServerError } from "@/lib/api";
+import { parseProductSizes } from "@/lib/productSizes";
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -25,6 +26,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { id } = await params;
   const data = await req.json();
+  const sizes = Object.hasOwn(data, "sizes") ? parseProductSizes(data.sizes) : null;
+  if (sizes && !sizes.length) return jsonError("Select at least one available size.", 400);
   const updateData = {
     slug: data.slug,
     name: data.name,
@@ -32,6 +35,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     pricePerMeter: data.pricePerMeter || "",
     specifications: typeof data.specifications === "string" ? data.specifications : JSON.stringify(data.specifications || {}),
     applications: typeof data.applications === "string" ? data.applications : JSON.stringify(data.applications || []),
+    ...(sizes ? { sizes: JSON.stringify(sizes) } : {}),
     image: data.image || "",
     images: typeof data.images === "string" ? data.images : JSON.stringify(data.images || (data.image ? [data.image] : [])),
     isNewArrival: Boolean(data.isNewArrival),

@@ -69,6 +69,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                   {product.isNewArrival && (
                     <span className="absolute top-4 left-4 bg-accent text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">New</span>
                   )}
+                  <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 shadow-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    In Stock
+                  </span>
                 </Link>
                 <div className="p-6">
                   <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-accent transition-colors">{product.name}</h3>

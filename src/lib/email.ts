@@ -14,6 +14,36 @@ interface InquiryEmailData {
   source: string;
 }
 
+interface OrderEmailItem {
+  productName: string;
+  productImage?: string;
+  size?: string;
+  unitLabel: string;
+  unitPrice: string;
+  quantity: number;
+  lineTotal: string;
+}
+
+interface OrderEmailData {
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+  paymentMethod: string;
+  paymentStatus: string;
+  subtotal: string;
+  shippingCharge: string;
+  totalAmount: string;
+  createdAt: string;
+  items: OrderEmailItem[];
+  adminNote?: string;
+}
+
 type EmailResult = {
   ok: boolean;
   id?: string;
@@ -174,4 +204,132 @@ export async function sendInquiryEmails(data: InquiryEmailData) {
   const customer = data.email ? await sendCustomerConfirmation(data) : ({ ok: true } as EmailResult);
 
   return { admin, customer };
+}
+
+function formatEmailImage(image: string | undefined) {
+  if (!image) return "";
+  if (/^https?:\/\//i.test(image)) return image;
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://meeraenterprise.in").replace(/\/$/, "");
+  return `${baseUrl}${image.startsWith("/") ? "" : "/"}${image}`;
+}
+
+function buildOrderItemsHtml(data: OrderEmailData, isAdmin: boolean) {
+  return data.items.map((item) => {
+    const imageUrl = formatEmailImage(item.productImage);
+    const image = imageUrl
+      ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.productName)}" width="72" height="72" style="width:72px;height:72px;border-radius:10px;object-fit:cover;border:1px solid #e5e7eb" />`
+      : `<div style="width:72px;height:72px;border-radius:10px;background:#f1f5f9"></div>`;
+    return `
+      <tr>
+        <td style="padding:12px 8px;border-bottom:1px solid #e5e7eb;width:88px">${image}</td>
+        <td style="padding:12px 8px;border-bottom:1px solid #e5e7eb">
+          <strong style="color:#0f172a;font-size:14px">${escapeHtml(item.productName)}</strong>
+          <p style="margin:5px 0 0;color:#64748b;font-size:12px">${item.size ? `Size ${escapeHtml(item.size)} · ` : ""}${escapeHtml(item.quantity.toString())} ${escapeHtml(item.unitLabel)} × ₹${escapeHtml(Number(item.unitPrice).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</p>
+        </td>
+        <td style="padding:12px 8px;border-bottom:1px solid #e5e7eb;text-align:right;white-space:nowrap">
+          <strong style="color:#0f172a;font-size:14px">₹${escapeHtml(Number(item.lineTotal).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</strong>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function buildOrderEmailHtml(data: OrderEmailData, isAdmin: boolean) {
+  const safeName = escapeHtml(data.customerName);
+  const paymentLabel = data.paymentMethod === "razorpay"
+    ? "Razorpay"
+    : data.paymentMethod === "upi"
+      ? "UPI transfer"
+      : "Cash on Delivery";
+  const title = isAdmin ? "New Order Received" : "Order Confirmed";
+  const intro = isAdmin
+    ? `A new order has been placed by <strong>${safeName}</strong>.`
+    : `Dear <strong>${safeName}</strong>, thank you for your order. We have received it successfully.`;
+  const trackingUrl = `${(process.env.NEXT_PUBLIC_SITE_URL || "https://meeraenterprise.in").replace(/\/$/, "")}/${isAdmin ? "admin/orders" : `dashboard/orders/${encodeURIComponent(data.id)}`}`;
+
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:680px;margin:0 auto;background:#f8fafc;padding:16px">
+      <div style="background:#0B3D91;padding:26px 24px;border-radius:14px 14px 0 0">
+        <p style="margin:0 0 6px;color:#93c5fd;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px">Brand Hub</p>
+        <h1 style="margin:0;color:#fff;font-size:24px">${title}</h1>
+        <p style="margin:8px 0 0;color:#dbeafe;font-size:14px">Order ${escapeHtml(data.orderNumber)}</p>
+      </div>
+      <div style="background:#fff;padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 14px 14px">
+        <p style="color:#334155;font-size:15px;line-height:1.6">${intro}</p>
+        <div style="margin:18px 0;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse">${buildOrderItemsHtml(data, isAdmin)}</table>
+          <table style="width:100%;border-collapse:collapse;background:#f8fafc">
+            <tr><td style="padding:8px 12px;text-align:right;color:#64748b;font-size:13px">Subtotal</td><td style="padding:8px 12px;text-align:right;width:120px;color:#334155;font-size:13px">₹${escapeHtml(Number(data.subtotal).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>
+            <tr><td style="padding:8px 12px;text-align:right;color:#64748b;font-size:13px">Shipping</td><td style="padding:8px 12px;text-align:right;width:120px;color:#334155;font-size:13px">₹${escapeHtml(Number(data.shippingCharge).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>
+            <tr><td style="padding:12px;text-align:right;color:#0f172a;font-size:16px;font-weight:bold">Order Total</td><td style="padding:12px;text-align:right;width:120px;color:#0B3D91;font-size:16px;font-weight:bold">₹${escapeHtml(Number(data.totalAmount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>
+          </table>
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-top:16px">
+          ${buildRow("Order Number", data.orderNumber)}
+          ${buildRow("Order Date", new Date(data.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))}
+          ${buildRow("Customer", data.customerName)}
+          ${buildRow("Email", data.customerEmail, `mailto:${data.customerEmail}`)}
+          ${buildRow("Phone", data.customerPhone, `tel:${data.customerPhone}`)}
+          ${buildRow("Address", `${data.address}, ${data.city}, ${data.state} - ${data.pincode}`)}
+          ${buildRow("Payment", `${paymentLabel} · ${data.paymentStatus}`)}
+          ${buildRow("Admin Note", data.adminNote)}
+        </table>
+        <div style="margin-top:22px;text-align:center">
+          <a href="${escapeHtml(trackingUrl)}" style="display:inline-block;background:#0B3D91;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700">${isAdmin ? "View Order in Admin" : "Track Your Order"}</a>
+        </div>
+        <hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0 14px">
+        <p style="color:#94a3b8;font-size:12px;text-align:center;margin:0">Brand Hub | Laal Darwaza, Ghazipur, Uttar Pradesh 233001</p>
+      </div>
+    </div>
+  `;
+}
+
+export async function sendOrderEmails(data: OrderEmailData): Promise<{ admin: EmailResult; customer: EmailResult }> {
+  const customer = await sendEmail({
+    to: [data.customerEmail],
+    subject: `Order confirmed ${data.orderNumber} - Brand Hub`,
+    html: buildOrderEmailHtml(data, false),
+  });
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  const admin = await sendEmail({
+    to: getAdminRecipients(),
+    subject: `New order ${data.orderNumber} - ${data.customerName}`,
+    html: buildOrderEmailHtml(data, true),
+  });
+  return { customer, admin };
+}
+
+export async function sendCustomerOtp(
+  email: string,
+  name: string,
+  otp: string,
+  purpose: "verification" | "password-reset",
+): Promise<EmailResult> {
+  const isReset = purpose === "password-reset";
+  const title = isReset ? "Reset your password" : "Verify your email";
+  const intro = isReset
+    ? "Use the OTP below to reset your Brand Hub account password."
+    : "Use the OTP below to complete registration and verify your email address.";
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto">
+      <div style="background:#0B3D91;padding:24px;border-radius:12px 12px 0 0;text-align:center">
+        <h2 style="color:#fff;margin:0">${title}</h2>
+        <p style="color:#93c5fd;margin:8px 0 0;font-size:14px">Brand Hub</p>
+      </div>
+      <div style="background:#fff;padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px;text-align:center">
+        <p style="color:#374151;font-size:15px;line-height:1.6">Hello <strong>${escapeHtml(name)}</strong>,</p>
+        <p style="color:#374151;font-size:15px;line-height:1.6">${intro}</p>
+        <div style="margin:20px auto;padding:16px 20px;background:#eff6ff;border:2px dashed #93c5fd;border-radius:12px;display:inline-block">
+          <strong style="color:#0B3D91;font-size:32px;letter-spacing:10px">${escapeHtml(otp)}</strong>
+        </div>
+        <p style="color:#64748b;font-size:13px">This OTP expires in 10 minutes and can be used only once.</p>
+      </div>
+    </div>
+  `;
+
+  return sendEmail({
+    to: [email],
+    subject: `${otp} - ${title} | Brand Hub`,
+    html,
+  });
 }

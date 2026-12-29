@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useProductImageSelection } from "@/components/ProductImageSelection";
 
 interface ProductImageGalleryProps {
   images: string[];
@@ -10,7 +11,7 @@ interface ProductImageGalleryProps {
 
 export default function ProductImageGallery({ images, productName }: ProductImageGalleryProps) {
   const galleryImages = useMemo(() => Array.from(new Set(images.filter(Boolean))), [images]);
-  const [selectedImage, setSelectedImage] = useState(galleryImages[0] || "");
+  const { selectedImage, setSelectedImage } = useProductImageSelection();
   const activeImage = galleryImages.includes(selectedImage) ? selectedImage : galleryImages[0];
 
   if (!activeImage) return null;

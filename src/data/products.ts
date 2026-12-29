@@ -6,6 +6,7 @@ export interface Product {
   description: string;
   specifications?: Record<string, string>;
   applications?: string[];
+  sizes?: string[];
   image: string;
   images?: string[];
   isNewArrival?: boolean;

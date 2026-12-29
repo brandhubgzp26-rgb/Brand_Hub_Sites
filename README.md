@@ -19,6 +19,10 @@ NEXT_PUBLIC_SITE_URL="https://"
 NEXT_PUBLIC_SITE_NAME=""
 NEXT_PUBLIC_WHATSAPP_NUMBER=""
 NEXT_PUBLIC_PHONE_NUMBER="+"
+NEXT_PUBLIC_UPI_ID=""
+RAZORPAY_KEY_ID="rzp_test_..."
+RAZORPAY_KEY_SECRET=""
+NEXT_PUBLIC_RAZORPAY_KEY_ID="rzp_test_..."
 
 R2_ACCOUNT_ID="..."
 R2_ACCESS_KEY_ID="..."
@@ -28,6 +32,8 @@ R2_PUBLIC_URL=""
 ```
 
 `ADMIN_NOTIFICATION_EMAIL` can contain one email address or a comma-separated list. Customer confirmation emails are sent to the email entered in the inquiry form when one is provided.
+
+Customer checkout supports Cash on Delivery and Razorpay Standard Checkout; manual UPI transfer is not offered as a customer checkout option. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` on the server, and set `NEXT_PUBLIC_RAZORPAY_KEY_ID` to the matching key ID. Keep the key secret server-only; `.env` is git-ignored. Restart the development server after changing environment values. `NEXT_PUBLIC_UPI_ID` is only needed for existing or admin-created manual UPI orders. Admins can choose available product sizes; customers must choose an available size for each cart item before checkout. Orders are available to customers in their dashboard, and admins can manage customers, order status history, and payment verification in the admin panel.
 
 First, run the development server:
 
