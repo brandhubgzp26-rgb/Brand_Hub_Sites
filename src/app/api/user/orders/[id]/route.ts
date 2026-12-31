@@ -15,7 +15,10 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/api/user/orders
     const { id } = await ctx.params;
     const order = await prisma.order.findFirst({
       where: { id, userId: session.id },
-      include: { items: true, statusHistory: { orderBy: { createdAt: "asc" } } },
+      include: {
+        items: { include: { product: { select: { slug: true, category: { select: { slug: true } } } } } },
+        statusHistory: { orderBy: { createdAt: "asc" } },
+      },
     });
     if (!order) return jsonError("Order not found.", 404);
     return NextResponse.json(order);
@@ -72,7 +75,14 @@ export async function PATCH(req: NextRequest, ctx: RouteContext<"/api/user/order
       });
       return transaction.order.findFirst({
         where: { id, userId: session.id },
-        include: { items: true, statusHistory: { orderBy: { createdAt: "asc" } } },
+        include: {
+          items: {
+            include: {
+              product: { select: { slug: true, category: { select: { slug: true } } } },
+            },
+          },
+          statusHistory: { orderBy: { createdAt: "asc" } },
+        },
       });
     });
     if (!cancelledOrder) return jsonError("Order status changed. Refresh and try again.", 409);

@@ -2,7 +2,7 @@
 
 import OrderProgress from "@/components/OrderProgress";
 import { canCustomerCancelOrder, CUSTOMER_CANCELLATION_REASONS } from "@/lib/orders";
-import { ArrowLeft, MapPin, PackageCheck } from "lucide-react";
+import { ArrowLeft, MapPin, PackageCheck, Star } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -16,6 +16,8 @@ type Order = {
   paymentStatus: string;
   subtotal: string;
   shippingCharge: string;
+  couponCode: string;
+  discountAmount: string;
   totalAmount: string;
   createdAt: string;
   customerName: string;
@@ -24,7 +26,7 @@ type Order = {
   city: string;
   state: string;
   pincode: string;
-  items: Array<{ id: string; productName: string; productImage: string; size: string; unitLabel: string; unitPrice: string; quantity: number; lineTotal: string }>;
+  items: Array<{ id: string; productName: string; productImage: string; size: string; unitLabel: string; unitPrice: string; quantity: number; lineTotal: string; product: { slug: string; category: { slug: string } } | null }>;
   statusHistory: Array<{ status: string; note: string; createdAt: string }>;
 };
 
@@ -82,10 +84,17 @@ export default function CustomerOrderPage({ params }: { params: Promise<{ id: st
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><h2 className="mb-6 text-lg font-bold">Delivery status</h2><OrderProgress status={order.status} history={order.statusHistory} /></section>
         <aside className="space-y-5">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 className="font-bold">Order summary</h2>{order.items.map((item) => <div key={item.id} className="flex items-center gap-3 border-b border-slate-100 py-3 text-sm">
-            {item.productImage ? <Image src={item.productImage} alt={item.productName} width={64} height={64} unoptimized className="h-16 w-16 shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-cover" /> : <div className="h-16 w-16 shrink-0 rounded-xl bg-slate-100" />}
-            <span className="min-w-0 flex-1 text-slate-700"><strong className="block truncate">{item.productName}</strong><span className="mt-1 block text-xs text-slate-500">{item.size ? `Size ${item.size} · ` : ""}{item.quantity} {item.unitLabel} × ₹{Number(item.unitPrice).toLocaleString("en-IN")}</span></span><b className="shrink-0">₹{Number(item.lineTotal).toLocaleString("en-IN")}</b>
-          </div>)}<div className="space-y-2 border-t border-slate-100 pt-4 text-sm"><p className="flex justify-between text-slate-500"><span>Subtotal</span><span>₹{Number(order.subtotal).toLocaleString("en-IN")}</span></p><p className="flex justify-between text-slate-500"><span>Delivery charge</span><span>₹{Number(order.shippingCharge).toLocaleString("en-IN")}</span></p><p className="flex justify-between pt-2 font-bold text-slate-900"><span>Total</span><span>₹{Number(order.totalAmount).toLocaleString("en-IN")}</span></p></div><p className="mt-3 text-xs capitalize text-slate-500">Payment: {order.paymentMethod === "razorpay" ? "Razorpay" : order.paymentMethod === "upi" ? "UPI transfer" : "Cash on delivery"} · {order.paymentStatus}</p>
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 className="font-bold">Order summary</h2>{order.items.map((item) => <div key={item.id} className="border-b border-slate-100 py-3 text-sm">
+            <div className="flex items-center gap-3">
+              {item.productImage ? <Image src={item.productImage} alt={item.productName} width={64} height={64} unoptimized className="h-16 w-16 shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-cover" /> : <div className="h-16 w-16 shrink-0 rounded-xl bg-slate-100" />}
+              <span className="min-w-0 flex-1 text-slate-700"><strong className="block truncate">{item.productName}</strong><span className="mt-1 block text-xs text-slate-500">{item.size ? `Size ${item.size} · ` : ""}{item.quantity} {item.unitLabel} × ₹{Number(item.unitPrice).toLocaleString("en-IN")}</span></span><b className="shrink-0">₹{Number(item.lineTotal).toLocaleString("en-IN")}</b>
+            </div>
+            {order.status === "delivered" && item.product && (
+              <Link href={`/products/${item.product.category.slug}/${item.product.slug}#reviews`} className="ml-[76px] mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline">
+                <Star size={14} />Rate &amp; review
+              </Link>
+            )}
+          </div>)}<div className="space-y-2 border-t border-slate-100 pt-4 text-sm"><p className="flex justify-between text-slate-500"><span>Subtotal</span><span>₹{Number(order.subtotal).toLocaleString("en-IN")}</span></p><p className="flex justify-between text-slate-500"><span>Delivery charge</span><span>₹{Number(order.shippingCharge).toLocaleString("en-IN")}</span></p>{Number(order.discountAmount || 0) > 0 && <p className="flex justify-between font-semibold text-emerald-700"><span>Coupon ({order.couponCode})</span><span>−₹{Number(order.discountAmount).toLocaleString("en-IN")}</span></p>}<p className="flex justify-between pt-2 font-bold text-slate-900"><span>Total</span><span>₹{Number(order.totalAmount).toLocaleString("en-IN")}</span></p></div><p className="mt-3 text-xs capitalize text-slate-500">Payment: {order.paymentMethod === "razorpay" ? "Razorpay" : order.paymentMethod === "upi" ? "UPI transfer" : "Cash on delivery"} · {order.paymentStatus}</p>
             {order.paymentMethod === "upi" && order.status !== "cancelled" && process.env.NEXT_PUBLIC_UPI_ID && order.paymentStatus !== "paid" && <a href={`upi://pay?pa=${encodeURIComponent(process.env.NEXT_PUBLIC_UPI_ID)}&pn=Brand%20Hub&am=${encodeURIComponent(order.totalAmount)}&cu=INR&tn=${encodeURIComponent(order.orderNumber)}`} className="mt-4 block rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-white">Pay with UPI app</a>}
             {order.paymentMethod === "upi" && order.status !== "cancelled" && order.paymentStatus !== "paid" && <p className="mt-2 text-xs leading-5 text-slate-500">Payment is marked complete after Brand Hub verifies the transfer.</p>}
           </section>

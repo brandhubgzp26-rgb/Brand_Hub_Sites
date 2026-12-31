@@ -8,6 +8,9 @@ import ProductImageGallery from "@/components/ProductImageGallery";
 import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
 import AddToCartButton from "@/components/AddToCartButton";
 import { ProductImageSelectionProvider } from "@/components/ProductImageSelection";
+import ProductReviews from "@/components/ProductReviews";
+import { getCustomerSession } from "@/lib/auth";
+import { getProductReviewPageData } from "@/lib/productReviews";
 
 // ... (Metadata and Params logic remain the same)
 
@@ -17,6 +20,8 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
   if (!product) notFound();
 
   const cat = await getPublicCategoryBySlug(category);
+  const session = await getCustomerSession();
+  const reviewData = await getProductReviewPageData(product.databaseId, session?.id);
   const galleryImages = product.images?.length ? [product.image, ...product.images] : [product.image];
   const displayPrice = product.pricePerMeter?.replace(/\s*per\s+meter\b/gi, "").trim();
   const whatsappText = encodeURIComponent(buildProductWhatsAppMessage({
@@ -111,6 +116,19 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
             </div>
           </div>
           </ProductImageSelectionProvider>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-100 bg-slate-50 py-14 sm:py-18">
+        <div className="mx-auto max-w-7xl px-4">
+          <ProductReviews
+            productId={product.databaseId}
+            reviews={reviewData.reviews}
+            reviewablePurchase={reviewData.reviewablePurchase}
+            alreadyReviewed={reviewData.alreadyReviewed}
+            isCustomerSignedIn={Boolean(session)}
+            loadError={reviewData.error}
+          />
         </div>
       </section>
     </main>

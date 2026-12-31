@@ -1,7 +1,7 @@
 "use client";
 
 import { companyInfo } from "@/data/company";
-import { Award, BarChart3, BookOpenText, FolderTree, ImageIcon, Inbox, LogOut, Menu, Package, PlayCircle, Tag, UserCircle, Users, ShoppingBag, X } from "lucide-react";
+import { Award, BarChart3, BookOpenText, FolderTree, ImageIcon, Inbox, LogOut, Menu, Package, PlayCircle, Star, Tag, Ticket, UserCircle, Users, ShoppingBag, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ const navItems = [
   { label: "Dashboard", href: "/admin", icon: BarChart3 },
   { label: "Products", href: "/admin/products", icon: Package },
   { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
+  { label: "Coupons", href: "/admin/coupons", icon: Ticket },
   { label: "Customers", href: "/admin/customers", icon: Users },
   { label: "Categories", href: "/admin/categories", icon: FolderTree },
   { label: "Brands", href: "/admin/brands", icon: Tag },
@@ -19,6 +20,7 @@ const navItems = [
   { label: "Certifications", href: "/admin/infrastructure-gallery", icon: Award },
   { label: "Blog Posts", href: "/admin/blogs", icon: BookOpenText },
   { label: "Inquiries", href: "/admin/inquiries", icon: Inbox },
+  { label: "Product Reviews", href: "/admin/reviews", icon: Star },
   { label: "My Profile", href: "/admin/profile", icon: UserCircle },
 ];
 

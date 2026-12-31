@@ -110,14 +110,6 @@ export async function POST(req: NextRequest) {
     let inquiryId: string | null = null;
     let dbFailed = false;
     try {
-      const matchedCustomer = customerSession
-        ? null
-        : email
-          ? await prisma.user.findFirst({
-              where: { email: { equals: email, mode: "insensitive" }, emailVerified: true, isActive: true },
-              select: { id: true },
-            })
-          : null;
       const inquiry = await prisma.inquiry.create({
         data: {
           name: data.name.slice(0, 200),
@@ -129,7 +121,7 @@ export async function POST(req: NextRequest) {
           productId: data.productId || null,
           productName: (data.productName || "").slice(0, 200),
           source: data.source || "website",
-          userId: customerSession?.id || matchedCustomer?.id || null,
+          userId: customerSession?.id || null,
         },
       });
       inquiryId = inquiry.id;

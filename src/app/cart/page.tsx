@@ -15,6 +15,7 @@ import {
   Plus,
   ShieldCheck,
   ShoppingBag,
+  Tag,
   Trash2,
   Truck,
 } from "lucide-react";
@@ -25,7 +26,8 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 type CustomerAddress = { id: string; label: string; name: string; phone: string; address: string; city: string; state: string; pincode: string; isDefault: boolean };
 type Customer = { id: string; name: string; email: string; phone: string; address: string; city: string; state: string; pincode: string; addresses: CustomerAddress[] };
 type AddressDraft = Omit<CustomerAddress, "id" | "isDefault"> & { isDefault: boolean };
-type PlacedOrder = { id: string; orderNumber: string; totalAmount: string; paymentMethod: string };
+type PlacedOrder = { id: string; orderNumber: string; totalAmount: string; paymentMethod: string; couponCode?: string; discountAmount?: string };
+type AppliedCoupon = { code: string; discountType: "percentage" | "fixed"; discountValue: number; discountAmountPaise: number; subtotalPaise: number; totalPaise: number };
 type RazorpayOrderResponse = { order_id: string; amount: number; currency: string; receipt: string; key_id: string };
 type RazorpayPaymentResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 type RazorpayFailureResponse = { error?: { description?: string; reason?: string } };
@@ -80,6 +82,14 @@ function loadRazorpayCheckoutScript() {
   });
 }
 
+async function fetchCouponAvailability() {
+  const response = await fetch("/api/user/coupons");
+  if (response.status === 401) return false;
+  if (!response.ok) throw new Error("Unable to check coupon availability.");
+  const data = await response.json() as { available?: boolean };
+  return data.available === true;
+}
+
 export default function CartPage() {
   const [items, setItems] = useState<ShoppingCartItem[]>([]);
   const [customer, setCustomer] = useState<Customer | null>(null);
@@ -93,12 +103,24 @@ export default function CartPage() {
   const [error, setError] = useState("");
   const [order, setOrder] = useState<PlacedOrder | null>(null);
   const [codConfirmationOpen, setCodConfirmationOpen] = useState(false);
+  const [couponAvailable, setCouponAvailable] = useState(false);
+  const [couponEnabled, setCouponEnabled] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [couponToast, setCouponToast] = useState("");
   const [form, setForm] = useState({ customerName: "", phone: "", address: "", city: "", state: "", pincode: "", paymentMethod: "cod" });
   const [addressDraft, setAddressDraft] = useState<AddressDraft>({ label: "Home", name: "", phone: "", address: "", city: "", state: "", pincode: "", isDefault: false });
 
   useEffect(() => {
     const timer = window.setTimeout(() => setItems(readShoppingCart()), 0);
-    const refreshCart = () => setItems(readShoppingCart());
+    const refreshCart = () => {
+      setItems(readShoppingCart());
+      setAppliedCoupon(null);
+      setCouponError("");
+      setCouponToast("");
+    };
     window.addEventListener("brandhub-cart-changed", refreshCart);
     window.addEventListener("storage", refreshCart);
     const loadCustomer = async () => {
@@ -107,6 +129,7 @@ export default function CartPage() {
         if (!response.ok) return;
         const data = await response.json();
         const user = data.user as Customer;
+        void fetchCouponAvailability().then(setCouponAvailable).catch(() => setError("Unable to check coupon availability. Please refresh to try again."));
         const savedAddresses = user.addresses || [];
         const defaultAddress = savedAddresses.find((address) => address.isDefault) || savedAddresses[0];
         setCustomer(user);
@@ -132,8 +155,57 @@ export default function CartPage() {
 
   const totalPaise = useMemo(() => items.reduce((sum, item) => sum + (parseProductPrice(item.priceLabel) || 0) * item.quantity, 0), [items]);
   const deliveryChargePaise = items.length ? DELIVERY_CHARGE_PAISE : 0;
-  const checkoutTotalPaise = totalPaise + deliveryChargePaise;
-  const updateCart = (next: ShoppingCartItem[]) => { setItems(next); writeShoppingCart(next); };
+  const couponDiscountPaise = appliedCoupon?.discountAmountPaise ?? 0;
+  const displayedSubtotalPaise = appliedCoupon?.subtotalPaise ?? totalPaise;
+  const checkoutTotalPaise = appliedCoupon?.totalPaise ?? totalPaise + deliveryChargePaise;
+  const updateCart = (next: ShoppingCartItem[]) => {
+    setItems(next);
+    writeShoppingCart(next);
+    setAppliedCoupon(null);
+    setCouponError("");
+    setCouponToast("");
+  };
+  const applyCoupon = async () => {
+    setCouponLoading(true);
+    setCouponError("");
+    setCouponToast("");
+    try {
+      const response = await fetch("/api/user/coupons", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          couponCode,
+          items: items.map(({ productId, quantity, size, image }) => ({ productId, quantity, size, image })),
+        }),
+      });
+      const data = await response.json() as { coupon?: Omit<AppliedCoupon, "subtotalPaise" | "totalPaise">; subtotalPaise?: number; totalPaise?: number; error?: string };
+      if (!response.ok || !data.coupon) {
+        setAppliedCoupon(null);
+        setCouponError(data.error || "Unable to apply this coupon.");
+        return;
+      }
+      if (typeof data.subtotalPaise !== "number" || typeof data.totalPaise !== "number") {
+        setAppliedCoupon(null);
+        setCouponError("Unable to confirm this coupon total. Please try again.");
+        return;
+      }
+      setAppliedCoupon({ ...data.coupon, subtotalPaise: data.subtotalPaise, totalPaise: data.totalPaise });
+      setCouponCode(data.coupon.code);
+      setCouponToast(`Coupon applied — you saved ${formatRupees(data.coupon.discountAmountPaise)}.`);
+    } catch {
+      setAppliedCoupon(null);
+      setCouponError("Unable to apply this coupon. Please try again.");
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!couponToast) return;
+    const timer = window.setTimeout(() => setCouponToast(""), 4000);
+    return () => window.clearTimeout(timer);
+  }, [couponToast]);
+
   const selectAddress = (address: CustomerAddress) => {
     setSelectedAddressId(address.id);
     setForm((current) => ({ ...current, customerName: address.name, phone: address.phone, address: address.address, city: address.city, state: address.state, pincode: address.pincode }));
@@ -178,6 +250,7 @@ export default function CartPage() {
     try {
       const orderPayload = {
         items: items.map(({ productId, quantity, size, image }) => ({ productId, quantity, size, image })),
+        couponCode: couponEnabled ? appliedCoupon?.code || "" : "",
         ...form,
       };
       if (form.paymentMethod === "razorpay") {
@@ -270,6 +343,7 @@ export default function CartPage() {
             <h1 className="mt-2 text-3xl font-bold text-slate-950">Thank you for your order</h1>
             <p className="mt-3 text-sm text-slate-500">Order number <strong className="text-slate-800">{order.orderNumber}</strong></p>
             <p className="mt-1 text-lg font-bold text-primary">{formatRupees(Math.round(Number(order.totalAmount) * 100))}</p>
+            {Number(order.discountAmount || 0) > 0 && <p className="mt-2 text-sm font-semibold text-emerald-700">Coupon {order.couponCode} saved {formatRupees(Math.round(Number(order.discountAmount) * 100))}.</p>}
             {order.paymentMethod === "cod" && <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">Your Cash on Delivery order is awaiting admin confirmation. We will update its status once it is confirmed.</p>}
             <Link href={`/dashboard/orders/${order.id}`} className="mt-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-primary">Track your order <ArrowRight size={16} /></Link>
           </section>
@@ -421,9 +495,31 @@ export default function CartPage() {
                     {error && <div role="alert" className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>}
                     <form onSubmit={submitOrder} className="mt-5 space-y-4">
                     <label className="block"><span className="mb-1.5 block text-xs font-semibold text-slate-600">Payment method</span><span className="relative block"><CreditCard size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><select value={form.paymentMethod} onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })} className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none transition hover:border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/10"><option value="cod">Cash on delivery</option><option value="razorpay">Razorpay (UPI, card, netbanking)</option></select></span></label>
+                    {couponAvailable && <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+                      <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-slate-800">
+                        <input type="checkbox" checked={couponEnabled} onChange={(event) => {
+                          const enabled = event.target.checked;
+                          setCouponEnabled(enabled);
+                          setAppliedCoupon(null);
+                          setCouponError("");
+                          setCouponToast("");
+                          if (!enabled) setCouponCode("");
+                        }} className="h-4 w-4 accent-primary" />
+                        <Tag size={16} className="text-primary" /> Apply a coupon
+                      </label>
+                      {couponEnabled && <div className="mt-3">
+                        <div className="flex gap-2">
+                          <input value={couponCode} onChange={(event) => { setCouponCode(event.target.value.toUpperCase()); setAppliedCoupon(null); setCouponError(""); }} placeholder="Enter coupon code" maxLength={30} className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm uppercase outline-none focus:border-primary focus:ring-2 focus:ring-primary/10" />
+                          <button type="button" onClick={() => void applyCoupon()} disabled={couponLoading || !couponCode.trim() || !items.length} className="rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50">{couponLoading ? "Checking..." : appliedCoupon ? "Applied" : "Apply"}</button>
+                        </div>
+                        {couponError && <p role="alert" className="mt-2 text-xs font-medium text-red-600">{couponError}</p>}
+                        {appliedCoupon && <p className="mt-2 text-xs font-semibold text-emerald-700">{appliedCoupon.code} applied — {formatRupees(appliedCoupon.discountAmountPaise)} off your products.</p>}
+                      </div>}
+                    </div>}
                     <div className="rounded-xl bg-slate-50 p-4">
-                      <div className="flex justify-between text-sm text-slate-500"><span>Subtotal</span><span className="font-semibold text-slate-700">{formatRupees(totalPaise)}</span></div>
+                      <div className="flex justify-between text-sm text-slate-500"><span>Subtotal</span><span className="font-semibold text-slate-700">{formatRupees(displayedSubtotalPaise)}</span></div>
                       <div className="mt-2 flex justify-between text-sm text-slate-500"><span className="inline-flex items-center gap-1.5"><Truck size={15} /> Delivery charge</span><span className="font-semibold text-slate-700">{formatRupees(deliveryChargePaise)}</span></div>
+                      {appliedCoupon && <div className="mt-2 flex justify-between text-sm font-semibold text-emerald-700"><span>Coupon ({appliedCoupon.code})</span><span>−{formatRupees(couponDiscountPaise)}</span></div>}
                       <div className="my-3 border-t border-dashed border-slate-200" />
                       <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-800">Total</span><span className="text-xl font-extrabold tracking-tight text-slate-950">{formatRupees(checkoutTotalPaise)}</span></div>
                     </div>
@@ -438,6 +534,7 @@ export default function CartPage() {
           </>
         )}
       </div>
+      {couponToast && <div role="status" className="fixed bottom-5 left-1/2 z-[110] flex -translate-x-1/2 items-center gap-3 rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-semibold text-white shadow-xl"><CheckCircle2 size={18} />{couponToast}</div>}
       {codConfirmationOpen && order?.paymentMethod === "cod" && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 px-4" role="presentation">
         <section role="dialog" aria-modal="true" aria-labelledby="cod-confirmation-title" className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-50 text-amber-700"><CheckCircle2 size={26} /></span>
@@ -454,6 +551,7 @@ export default function CartPage() {
         }
         const data = await response.json();
         const user = data.user as Customer;
+        void fetchCouponAvailability().then(setCouponAvailable).catch(() => setError("Unable to check coupon availability. Please refresh to try again."));
         const savedAddresses = user.addresses || [];
         const defaultAddress = savedAddresses.find((address) => address.isDefault) || savedAddresses[0];
         setCustomer(user);

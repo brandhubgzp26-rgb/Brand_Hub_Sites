@@ -46,6 +46,7 @@ export async function PATCH(req: NextRequest, ctx: RouteContext<"/api/admin/orde
         cancellationHistoryNote = `Cancelled by admin - ${body.cancellationReason}${cancellationNote ? `: ${cancellationNote}` : ""}`.slice(0, 500);
       }
     }
+
     if (body.paymentStatus !== undefined) {
       if (!["pending", "paid", "failed", "refunded"].includes(body.paymentStatus)) return jsonError("Invalid payment status.", 400);
       if (current.paymentStatus === "refunded" && body.paymentStatus !== "refunded") return jsonError("Refunded payments cannot be changed.", 400);
@@ -84,5 +85,24 @@ export async function PATCH(req: NextRequest, ctx: RouteContext<"/api/admin/orde
   } catch (error) {
     logServerError("api.admin.orders.PATCH", error);
     return jsonError("Unable to update order.", 500);
+  }
+}
+
+export async function DELETE(_req: NextRequest, ctx: RouteContext<"/api/admin/orders/[id]">) {
+  if (!(await getSession())) return jsonError("Unauthorized", 401);
+
+  try {
+    const { id } = await ctx.params;
+    const result = await prisma.order.deleteMany({
+      where: { id, status: "cancelled" },
+    });
+    if (result.count === 1) return NextResponse.json({ success: true });
+
+    const order = await prisma.order.findUnique({ where: { id }, select: { status: true } });
+    if (!order) return jsonError("Order not found.", 404);
+    return jsonError("Only cancelled orders can be deleted.", 409);
+  } catch (error) {
+    logServerError("api.admin.orders.DELETE", error);
+    return jsonError("Unable to delete order.", 500);
   }
 }

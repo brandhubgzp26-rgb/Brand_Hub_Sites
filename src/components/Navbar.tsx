@@ -2,7 +2,7 @@
 
 import useCategoryLinks from "@/components/useCategoryLinks";
 import { companyInfo } from "@/data/company";
-import { ChevronDown, Mail, MapPin, Menu, Phone, Search, ShoppingCart, User, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ClipboardList, Headset, LayoutDashboard, LockKeyhole, LogOut, Mail, MapPin, Menu, Phone, Search, ShoppingBag, ShoppingCart, User, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -25,6 +25,16 @@ const navLinks = [
   { label: "ReelVerse", href: "/reelverse" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
+];
+
+const accountLinks = [
+  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "My orders", href: "/dashboard#orders", icon: ShoppingBag },
+  { label: "My inquiries", href: "/dashboard#inquiries", icon: ClipboardList },
+  { label: "Saved addresses", href: "/addresses", icon: MapPin },
+  { label: "Profile", href: "/profile", icon: UserRound },
+  { label: "Password & security", href: "/profile#security", icon: LockKeyhole },
+  { label: "Support", href: "/contact", icon: Headset },
 ];
 
 export default function Navbar() {
@@ -86,6 +96,7 @@ export default function Navbar() {
     await fetch("/api/user/logout", { method: "POST" });
     setCustomer(null);
     setAccountMenuOpen(false);
+    window.dispatchEvent(new Event("customer-session-changed"));
   };
 
   return (
@@ -175,12 +186,12 @@ export default function Navbar() {
               </div>
               
               {dropdownOpen && (
-                <div className="absolute top-full left-0 bg-white shadow-2xl border border-gray-100 py-3 min-w-[220px] rounded-b-xl animate-in fade-in slide-in-from-top-2">
+                <div className="absolute top-full left-0 grid w-[420px] max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 bg-white py-3 shadow-2xl border border-gray-100 rounded-b-xl animate-in fade-in slide-in-from-top-2">
                   {productLinks.map((child) => (
                     <Link
                       key={child.href}
                       href={child.href}
-                      className="block px-6 py-2.5 text-sm text-gray-600 hover:text-accent hover:bg-gray-50 transition-colors"
+                      className="block px-4 py-2.5 text-sm text-gray-600 hover:text-accent hover:bg-gray-50 transition-colors"
                     >
                       {child.label}
                     </Link>
@@ -216,18 +227,42 @@ export default function Navbar() {
           {searchOpen ? <X size={20} /> : <Search size={20} />}
         </button>
         {customer ? (
-          <div className="relative hidden md:block">
-            <button type="button" onClick={() => setAccountMenuOpen((open) => !open)} className="flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 text-sm font-bold text-gray-700 shadow-sm transition hover:border-accent hover:text-accent" title={customer.name}>
+          <div
+            className="relative hidden md:block"
+            onMouseEnter={() => setAccountMenuOpen(true)}
+            onMouseLeave={() => setAccountMenuOpen(false)}
+            onBlur={(event) => {
+              if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) {
+                setAccountMenuOpen(false);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setAccountMenuOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setAccountMenuOpen((open) => !open)}
+              aria-expanded={accountMenuOpen}
+              aria-controls="customer-account-menu"
+              className="flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 text-sm font-bold text-gray-700 shadow-sm transition hover:border-accent hover:text-accent"
+              title={customer.name}
+            >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs text-white">{customer.name.charAt(0).toUpperCase()}</span>
               <span className="max-w-24 truncate">{customer.name.split(" ")[0]}</span>
               <ChevronDown size={14} className={`transition ${accountMenuOpen ? "rotate-180" : ""}`} />
             </button>
             {accountMenuOpen && (
-              <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
+              <div id="customer-account-menu" className="absolute right-0 top-full max-h-[min(80vh,36rem)] w-72 overflow-y-auto rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
                 <div className="border-b border-slate-100 px-3 py-3"><p className="truncate text-sm font-bold text-slate-900">{customer.name}</p><p className="mt-0.5 truncate text-xs text-slate-500">{customer.email}</p></div>
-                <Link href="/dashboard" onClick={() => setAccountMenuOpen(false)} className="mt-1 block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-primary">My dashboard</Link>
-                <Link href="/profile" onClick={() => setAccountMenuOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-primary">Profile settings</Link>
-                <button type="button" onClick={logoutCustomer} className="mt-1 w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-red-600 hover:bg-red-50">Logout</button>
+                <nav aria-label="Customer account" className="mt-1 space-y-0.5">
+                  {accountLinks.map(({ label, href, icon: Icon }) => (
+                    <Link key={href} href={href} onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-primary">
+                      <Icon size={17} className="shrink-0 text-slate-400" />{label}<ArrowRight size={14} className="ml-auto text-slate-300" />
+                    </Link>
+                  ))}
+                </nav>
+                <button type="button" onClick={logoutCustomer} className="mt-1 flex w-full items-center gap-3 rounded-xl border-t border-slate-100 px-3 py-3 text-left text-sm font-semibold text-red-600 hover:bg-red-50"><LogOut size={17} />Logout</button>
               </div>
             )}
           </div>
@@ -257,16 +292,25 @@ export default function Navbar() {
       </div>
     </div>
   </div>
-
   {/* Mobile Nav */}
   {mobileOpen && (
-    <div className="lg:hidden bg-white border-b border-gray-100 shadow-xl px-4 py-6 space-y-2 animate-in slide-in-from-top-4">
+    <div className="lg:hidden max-h-[calc(100vh-5rem)] overflow-y-auto bg-white border-b border-gray-100 shadow-xl px-4 py-6 space-y-2 animate-in slide-in-from-top-4">
       <div className="mb-4 flex items-center rounded-full border border-gray-200 bg-gray-50 px-4 py-3 focus-within:border-accent">
         <Search size={18} className="mr-3 text-gray-400" />
         <input value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Search men's clothing..." className="min-w-0 flex-1 bg-transparent text-sm outline-none" aria-label="Search men's clothing" />
       </div>
       {customer ? (
-        <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50 rounded-lg"><User size={18} />My account</Link>
+    <div className="mb-4 rounded-2xl border border-slate-200 bg-slate-50 p-2">
+      <div className="px-3 py-3"><p className="text-sm font-bold text-slate-900">{customer.name}</p><p className="mt-0.5 truncate text-xs text-slate-500">{customer.email}</p></div>
+      <nav aria-label="Customer account" className="space-y-0.5">
+        {accountLinks.map(({ label, href, icon: Icon }) => (
+          <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-white hover:text-primary">
+            <Icon size={17} className="shrink-0 text-slate-400" />{label}
+          </Link>
+        ))}
+      </nav>
+      <button type="button" onClick={() => { setMobileOpen(false); void logoutCustomer(); }} className="mt-1 flex w-full items-center gap-3 rounded-xl border-t border-slate-200 px-3 py-3 text-left text-sm font-semibold text-red-600"><LogOut size={17} />Logout</button>
+    </div>
       ) : (
         <div className="grid grid-cols-2 gap-2 px-4 pb-2">
           <button type="button" onClick={() => { setMobileOpen(false); openAuth("login"); }} className="rounded-lg border border-gray-200 px-3 py-3 text-center text-sm font-bold">Login</button>

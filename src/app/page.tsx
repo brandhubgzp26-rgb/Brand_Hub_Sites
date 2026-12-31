@@ -1,8 +1,10 @@
 import EnquiryButton from "@/components/EnquiryButton";
+import HomeProductReviews from "@/components/HomeProductReviews";
 import InquiryForm from "@/components/InquiryForm";
 import RatingSummary from "@/components/RatingSummary";
 import TrendingCarousel from "@/components/TrendingCarousel";
 import { companyInfo } from "@/data/company";
+import { getHomepageProductReviews } from "@/lib/productReviews";
 import { getRecentPublishedBlogs, parseBlogImages } from "@/lib/publicBlogs";
 import { getPublicBrands, getPublicProjectImages } from "@/lib/publicGalleries";
 import {
@@ -50,6 +52,7 @@ export default async function HomePage() {
     projectImages,
     recentBlogs,
     brands,
+    reviewData,
   ] = await Promise.all([
     getPublicCategories(),
     getPublicNewArrivals(8),
@@ -57,6 +60,7 @@ export default async function HomePage() {
     getPublicProjectImages(),
     getRecentPublishedBlogs(3),
     getPublicBrands(),
+    getHomepageProductReviews(),
   ]);
 
   return (
@@ -150,7 +154,7 @@ export default async function HomePage() {
                     <Star size={16} className="text-gray-300" />
                   </div>
                   <span className="text-sm font-bold">
-                    4.0 on Social Portal
+                    4.0 on Social Media Experience
                   </span>
                 </a>
                 <div className="flex items-center gap-1 text-sm font-bold">
@@ -743,11 +747,16 @@ export default async function HomePage() {
               Ratings & Reviews
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              See what our customers say about us on Social Handle.
+              See verified feedback on products from customers who bought them.
             </p>
           </div>
 
-          <RatingSummary />
+          <RatingSummary
+            reviewCount={reviewData.reviewCount}
+            ratingSum={reviewData.ratingSum}
+            satisfiedReviewCount={reviewData.satisfiedReviewCount}
+          />
+          <HomeProductReviews reviews={reviewData.reviews} loadError={reviewData.error} />
         </div>
       </section>
 

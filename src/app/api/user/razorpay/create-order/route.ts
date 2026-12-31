@@ -33,7 +33,12 @@ export async function POST(req: NextRequest) {
       amount: checkout.totalPaise,
       currency: "INR",
       receipt,
-      notes: { checkout_fingerprint: getCheckoutFingerprint(checkout, keySecret) },
+      notes: {
+        checkout_fingerprint: getCheckoutFingerprint(checkout, keySecret),
+        coupon_id: checkout.coupon?.id || "",
+        coupon_code: checkout.coupon?.code || "",
+        coupon_discount_paise: checkout.coupon ? String(checkout.coupon.discountAmountPaise) : "",
+      },
     });
 
     return NextResponse.json({

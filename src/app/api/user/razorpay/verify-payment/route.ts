@@ -56,13 +56,35 @@ export async function POST(req: NextRequest) {
       return jsonError("Razorpay payment signature is invalid.", 400);
     }
 
-    const checkout = await prepareCustomerCheckout(session.id, body);
-    if (checkout.totalPaise < 100) return jsonError("The payment amount must be at least ₹1.", 400);
-
     const [razorpayOrder, payment] = await Promise.all([
       client.orders.fetch(orderId),
       client.payments.fetch(paymentId),
     ]);
+    const notes = razorpayOrder.notes || {};
+    const rawCouponId = notes.coupon_id;
+    const rawCouponCode = notes.coupon_code;
+    const rawCouponDiscountPaise = notes.coupon_discount_paise;
+    const hasCouponNote = [rawCouponId, rawCouponCode, rawCouponDiscountPaise].some((value) => value !== undefined && value !== "");
+    let couponSnapshot: { id: string; code: string; discountAmountPaise: number } | undefined;
+    if (hasCouponNote) {
+      if (typeof rawCouponId !== "string" || typeof rawCouponCode !== "string" || typeof rawCouponDiscountPaise !== "string") {
+        return jsonError("Payment details do not match this checkout.", 400);
+      }
+      const couponId = rawCouponId;
+      const couponCode = rawCouponCode;
+      const couponDiscountPaise = rawCouponDiscountPaise;
+      if (!couponId || !couponCode || !/^\d+$/.test(couponDiscountPaise)) {
+        return jsonError("Payment details do not match this checkout.", 400);
+      }
+      couponSnapshot = { id: couponId, code: couponCode, discountAmountPaise: Number(couponDiscountPaise) };
+    }
+
+    const checkout = await prepareCustomerCheckout(session.id, body, {
+      allowInactiveCoupon: true,
+      couponSnapshot,
+    });
+    if (checkout.totalPaise < 100) return jsonError("The payment amount must be at least ₹1.", 400);
+
     const fingerprint = getCheckoutFingerprint(checkout, keySecret);
     if (
       razorpayOrder.receipt !== receipt ||
@@ -90,7 +112,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, order: existingOrder });
     }
 
-    const order = await createCustomerOrder(checkout, "razorpay", "paid", receipt);
+    const order = await createCustomerOrder(checkout, "razorpay", "paid", receipt, true);
     await sendCustomerOrderEmail(order);
     return NextResponse.json({ success: true, order }, { status: 201 });
   } catch (error) {

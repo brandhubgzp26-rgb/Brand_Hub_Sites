@@ -6,13 +6,15 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ClipboardList,
+  Headset,
   LayoutDashboard,
+  LockKeyhole,
   LogOut,
   Mail,
+  MapPin,
   PackageSearch,
   Phone,
   ShoppingBag,
-  Settings,
   UserRound,
   X,
 } from "lucide-react";
@@ -44,7 +46,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([fetch("/api/user/me"), fetch("/api/inquiries?page=1&pageSize=20"), fetch("/api/user/orders")]).then(async ([meRes, inquiryRes, orderRes]) => {
+    Promise.all([fetch("/api/user/me"), fetch("/api/user/inquiries?all=true"), fetch("/api/user/orders")]).then(async ([meRes, inquiryRes, orderRes]) => {
       if (!active) return;
       if (!meRes.ok) {
         router.replace("/login");
@@ -77,6 +79,13 @@ export default function DashboardPage() {
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [selectedInquiry]);
+
+  useEffect(() => {
+    if (loading || !window.location.hash) return;
+    const targetId = window.location.hash.slice(1);
+    const timer = window.setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
 
   const logout = async () => {
     await fetch("/api/user/logout", { method: "POST" });
@@ -111,8 +120,12 @@ export default function DashboardPage() {
             </div>
             <nav className="mt-3 space-y-1">
               <Link href="/dashboard" className="flex items-center gap-3 rounded-xl bg-primary/8 px-3 py-3 text-sm font-bold text-primary"><LayoutDashboard size={18} />Overview</Link>
+              <Link href="/dashboard#orders" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><ShoppingBag size={18} />My orders</Link>
+              <Link href="/dashboard#inquiries" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><ClipboardList size={18} />My inquiries</Link>
+              <Link href="/addresses" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><MapPin size={18} />Saved addresses</Link>
               <Link href="/profile" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><UserRound size={18} />Profile</Link>
-              <Link href="/profile" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><Settings size={18} />Settings</Link>
+              <Link href="/profile#security" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><LockKeyhole size={18} />Password &amp; security</Link>
+              <Link href="/contact" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-primary"><Headset size={18} />Support</Link>
               <button type="button" onClick={logout} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50"><LogOut size={18} />Logout</button>
             </nav>
           </aside>
@@ -133,15 +146,15 @@ export default function DashboardPage() {
 
             <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_280px]">
               <div className="space-y-5">
-              <section className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+              <section id="orders" className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 className="font-bold text-slate-900">My orders</h2><p className="mt-0.5 text-xs text-slate-500">Track each order&apos;s delivery progress</p></div><Link href="/products" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-primary hover:text-primary">Shop products</Link></div>
-                {orders.length ? <div className="divide-y divide-slate-100">{orders.slice(0, 5).map((order) => <Link key={order.id} href={`/dashboard/orders/${order.id}`} className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-slate-50"><div className="min-w-0"><p className="truncate text-sm font-bold text-primary">{order.orderNumber}</p><p className="mt-1 text-xs text-slate-500">{new Date(order.createdAt).toLocaleDateString("en-IN")} · ₹{Number(order.totalAmount).toLocaleString("en-IN")}</p>{order.status === "cancelled" && <p className="mt-1 text-xs font-medium text-red-700">{order.statusHistory?.find((event) => event.status === "cancelled")?.note || "Cancellation reason unavailable"}</p>}</div><div className="flex shrink-0 items-center gap-2"><span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold capitalize text-primary">{order.status.replaceAll("_", " ")}</span><ArrowRight size={16} className="text-slate-400" /></div></Link>)}</div> : <div className="px-5 py-10 text-center"><p className="font-bold text-slate-700">No orders yet</p><p className="mt-1 text-sm text-slate-500">Your placed orders and delivery updates will appear here.</p><Link href="/products" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary">Browse products <ArrowRight size={16} /></Link></div>}
+                {orders.length ? <div className="max-h-[28rem] divide-y divide-slate-100 overflow-y-auto overscroll-contain">{orders.map((order) => <Link key={order.id} href={`/dashboard/orders/${order.id}`} className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-slate-50"><div className="min-w-0"><p className="truncate text-sm font-bold text-primary">{order.orderNumber}</p><p className="mt-1 text-xs text-slate-500">{new Date(order.createdAt).toLocaleDateString("en-IN")} · ₹{Number(order.totalAmount).toLocaleString("en-IN")}</p>{order.status === "cancelled" && <p className="mt-1 text-xs font-medium text-red-700">{order.statusHistory?.find((event) => event.status === "cancelled")?.note || "Cancellation reason unavailable"}</p>}</div><div className="flex shrink-0 items-center gap-2"><span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold capitalize text-primary">{order.status.replaceAll("_", " ")}</span><ArrowRight size={16} className="text-slate-400" /></div></Link>)}</div> : <div className="px-5 py-10 text-center"><p className="font-bold text-slate-700">No orders yet</p><p className="mt-1 text-sm text-slate-500">Your placed orders and delivery updates will appear here.</p><Link href="/products" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary">Browse products <ArrowRight size={16} /></Link></div>}
               </section>
-              <section className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+              <section id="inquiries" className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 className="font-bold text-slate-900">My inquiries</h2><p className="mt-0.5 text-xs text-slate-500">Latest submitted requirements</p></div><Link href="/contact" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-primary hover:text-primary">New inquiry</Link></div>
                 {inquiries.length ? (
-                  <div className="divide-y divide-slate-100">
-                    {inquiries.slice(0, 8).map((item) => (
+                  <div className="max-h-[28rem] divide-y divide-slate-100 overflow-y-auto overscroll-contain">
+                    {inquiries.map((item) => (
                       <button
                         key={item.id}
                         type="button"

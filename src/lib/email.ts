@@ -38,6 +38,8 @@ interface OrderEmailData {
   paymentStatus: string;
   subtotal: string;
   shippingCharge: string;
+  couponCode?: string;
+  discountAmount?: string;
   totalAmount: string;
   createdAt: string;
   items: OrderEmailItem[];
@@ -261,6 +263,7 @@ function buildOrderEmailHtml(data: OrderEmailData, isAdmin: boolean) {
           <table style="width:100%;border-collapse:collapse;background:#f8fafc">
             <tr><td style="padding:8px 12px;text-align:right;color:#64748b;font-size:13px">Subtotal</td><td style="padding:8px 12px;text-align:right;width:120px;color:#334155;font-size:13px">₹${escapeHtml(Number(data.subtotal).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>
             <tr><td style="padding:8px 12px;text-align:right;color:#64748b;font-size:13px">Shipping</td><td style="padding:8px 12px;text-align:right;width:120px;color:#334155;font-size:13px">₹${escapeHtml(Number(data.shippingCharge).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>
+            ${Number(data.discountAmount || 0) > 0 ? `<tr><td style="padding:8px 12px;text-align:right;color:#047857;font-size:13px">Coupon discount${data.couponCode ? ` (${escapeHtml(data.couponCode)})` : ""}</td><td style="padding:8px 12px;text-align:right;width:120px;color:#047857;font-size:13px">−₹${escapeHtml(Number(data.discountAmount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>` : ""}
             <tr><td style="padding:12px;text-align:right;color:#0f172a;font-size:16px;font-weight:bold">Order Total</td><td style="padding:12px;text-align:right;width:120px;color:#0B3D91;font-size:16px;font-weight:bold">₹${escapeHtml(Number(data.totalAmount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td></tr>
           </table>
         </div>
@@ -303,12 +306,15 @@ export async function sendCustomerOtp(
   email: string,
   name: string,
   otp: string,
-  purpose: "verification" | "password-reset",
+  purpose: "verification" | "password-reset" | "email-change",
 ): Promise<EmailResult> {
   const isReset = purpose === "password-reset";
-  const title = isReset ? "Reset your password" : "Verify your email";
+  const isEmailChange = purpose === "email-change";
+  const title = isReset ? "Reset your password" : isEmailChange ? "Confirm your new email" : "Verify your email";
   const intro = isReset
     ? "Use the OTP below to reset your Brand Hub account password."
+    : isEmailChange
+      ? "Use the OTP below to confirm this new email address for your Brand Hub account."
     : "Use the OTP below to complete registration and verify your email address.";
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto">
