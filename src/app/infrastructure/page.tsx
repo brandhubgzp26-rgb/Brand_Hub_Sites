@@ -31,7 +31,7 @@ export default async function InfrastructurePage() {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Business profile</p>
             <h2 id="business-profile-title" className="mt-2 text-2xl font-extrabold text-primary">{companyInfo.name}</h2>
             <p className="mt-2 text-sm leading-6 text-gray-600">
-              {companyInfo.name} is a men&apos;s fashion destination based in <strong className="font-semibold text-gray-800">Laal Darwaza, Ghazipur, Uttar Pradesh</strong>. We offer <strong className="font-semibold text-gray-800">shirts, T-shirts, jeans, trousers, casual wear, formal wear, ethnic wear, and fashion accessories</strong> at competitive prices, with quality products and reliable service.
+              {companyInfo.name} is a men&apos;s fashion destination based in <strong className="font-semibold text-gray-800">Laal Darwaza, Ghazipur, Uttar Pradesh</strong>. We offer <strong className="font-semibold text-gray-800">shirts, T-shirts, jeans, trousers, casual wear, formal wear, and fashion accessories</strong> at competitive prices, with quality products and reliable service.
             </p>
             <dl className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
               <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-gray-500">Established</dt><dd className="font-semibold text-gray-900">2022</dd></div>

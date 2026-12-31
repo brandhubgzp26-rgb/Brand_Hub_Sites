@@ -37,10 +37,10 @@ export const companyInfo = {
   },
   
   about: {
-    short: "Brand Hub offers a wide range of men's clothing, including stylish shirts, T-shirts, jeans, trousers, ethnic wear, and fashion essentials from trusted brands at competitive prices, with quality products and reliable service.",
+    short: "Brand Hub offers a wide range of men's clothing, including stylish shirts, T-shirts, jeans, trousers, and fashion essentials from trusted brands at competitive prices, with quality products and reliable service.",
     mission: "Our Mission is to make men's fashion accessible by offering quality clothing, trusted brands, honest value, and reliable service for every customer.",
     vision: "Our Vision is to become a trusted men's fashion destination in Ghazipur and across Uttar Pradesh by delivering style, comfort, quality, and exceptional service.",
-    description: "Brand Hub is a trusted destination for men's clothing, including shirts, T-shirts, jeans, trousers, ethnic wear, and men's accessories. We offer genuine products from trusted brands at competitive prices, backed by reliable service.",
+    description: "Brand Hub is a trusted destination for men's clothing, including shirts, T-shirts, jeans, trousers, and men's accessories. We offer genuine products from trusted brands at competitive prices, backed by reliable service.",
   },
   
   specializations: [
@@ -48,7 +48,7 @@ export const companyInfo = {
   "Men's Formal Clothing",
   "Shirts, T-Shirts & Tops",
   "Jeans & Trousers",
-  "Ethnic & Festive Wear",
+  "Festive Wear",
   "Men's Accessories",
   "Trusted Fashion Brands",
   "Retail & Wholesale Supply",
@@ -64,7 +64,7 @@ export const companyInfo = {
   ],
   
   whyChooseUs: [
-    { title: "Wide Product Range", description: "Shirts, T-shirts, jeans, trousers, ethnic wear and men's accessories.", icon: "shield" },
+    { title: "Wide Product Range", description: "Shirts, T-shirts, jeans, trousers and men's accessories.", icon: "shield" },
     { title: "Trusted Brands", description: "We offer genuine products from trusted brands.", icon: "clock" },
     { title: "Competitive Prices", description: "Great value and special offers with reliable service.", icon: "tag" },
     { title: "Expert Support", description: "Friendly guidance to help you choose the right solution.", icon: "users" },

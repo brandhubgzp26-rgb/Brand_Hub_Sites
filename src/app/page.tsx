@@ -95,7 +95,7 @@ export default async function HomePage() {
               <ul className="mt-6 grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
                 {[
                   "Premium Quality Men's Clothing from Trusted Brands",
-                  "Casual Wear, Formal Wear & Ethnic Wear",
+                  "Casual Wear & Formal Wear",
                   "Shirts, T-Shirts, Jeans, Trousers & Men's Accessories",
                   "Latest Fashion Trends at Competitive Prices",
                 ].map((item) => (
@@ -181,7 +181,7 @@ export default async function HomePage() {
             </h2>
             <div className="mt-6 space-y-4 text-sm leading-7 text-gray-600 sm:text-base">
               <p><strong><span className="text-gray-900">Brand</span> <span className="text-accent">Hub</span></strong> was established with a simple vision - to bring quality, comfort and style to every customer.</p>
-              <p>We are a trusted destination for men&apos;s clothing, offering stylish shirts, T-shirts, jeans, trousers, ethnic wear, and fashion essentials from trusted brands at competitive prices.</p>
+              <p>We are a trusted destination for men&apos;s clothing, offering stylish shirts, T-shirts, jeans, trousers, and fashion essentials from trusted brands at competitive prices.</p>
             </div>
             <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {["Wide clothing range", "Latest fashion trends", "Competitive prices", "Reliable support"].map((item) => (
@@ -220,7 +220,7 @@ export default async function HomePage() {
               Our Product Range
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Shirts, T-shirts, jeans, trousers, ethnic wear, and men&apos;s accessories
+              Shirts, T-shirts, jeans, trousers, and men&apos;s accessories
               for casual, formal, and everyday style.
             </p>
           </div>
@@ -648,7 +648,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 title: "Casual Wear",
@@ -673,17 +673,6 @@ export default async function HomePage() {
                   "Office Accessories",
                 ],
                 color: "border-green-200",
-              },
-              {
-                title: "Ethnic Wear",
-                items: [
-                  "Kurtas",
-                  "Kurta Sets",
-                  "Nehru Jackets",
-                  "Ethnic Bottom Wear",
-                  "Festive Accessories",
-                ],
-                color: "border-orange-200",
               },
               {
                 title: "Clothing for Every Occasion",
@@ -775,7 +764,7 @@ export default async function HomePage() {
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               We deal in trusted and well-known brands, offering genuine products
-              across men&apos;s clothing, casual wear, formal wear, ethnic wear, and
+              across men&apos;s clothing, casual wear, formal wear, and
               fashion accessories.
             </p>
           </div>
@@ -907,7 +896,7 @@ export default async function HomePage() {
               <div className="space-y-4">
                 {[
                   "Wide Range of Men's Clothing & Fashion",
-                  "Shirts, T-Shirts, Jeans, Trousers & Ethnic Wear",
+                  "Shirts, T-Shirts, Jeans & Trousers",
                   "Latest Fashion Trends at Competitive Prices",
                   "Quality Products with Reliable Service",
                   "Quick Response to Your Enquiry",

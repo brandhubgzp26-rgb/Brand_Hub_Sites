@@ -29,7 +29,7 @@ export default function CataloguePage() {
             <p className="mb-3 text-xs font-semibold text-white/80">Home <span className="mx-2 text-accent">›</span> Catalogue</p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Product <span className="text-accent">Catalogue</span></h1>
             <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/90">
-              Browse our collection of men&apos;s clothing, including casual, formal, ethnic wear, and fashion accessories.
+              Browse our collection of men&apos;s clothing, including casual, formal, and fashion accessories.
             </p>
           </div>
         </div>

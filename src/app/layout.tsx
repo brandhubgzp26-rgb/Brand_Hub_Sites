@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     template: "%s | Brand Hub",
   },
   description:
-    "Brand Hub is a trusted men's clothing store in Ghazipur, Uttar Pradesh. Shop quality shirts, T-shirts, jeans, trousers, ethnic wear and men's fashion accessories at competitive prices.",
+    "Brand Hub is a trusted men's clothing store in Ghazipur, Uttar Pradesh. Shop quality shirts, T-shirts, jeans, trousers and men's fashion accessories at competitive prices.",
   keywords: [
-    "Men's Clothing Store", "Men's Fashion Ghazipur", "Men's Wear Supplier", "Shirts", "T-Shirts", "Jeans", "Trousers", "Ethnic Wear", "Men's Accessories",
+    "Men's Clothing Store", "Men's Fashion Ghazipur", "Men's Wear Supplier", "Shirts", "T-Shirts", "Jeans", "Trousers", "Men's Accessories",
     "Clothing Shop in Ghazipur", "Best Clothing Store in Ghazipur", "Fashion Store in Ghazipur", "Garment Shop in Ghazipur", "Clothes Shop Near Me",
     "Men's Clothing Supplier in Ghazipur", "Casual Wear", "Formal Wear", "Wholesale Men's Clothing", "Trusted Clothing Brand", "Fashion Store in Uttar Pradesh",
     "Affordable Men's Clothing", "Branded Men's Clothing", "Quality Men's Wear", "Retail Clothing Store", "Brand Hub",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Brand Hub | Men's Clothing Store in Ghazipur",
     description:
-      "Shop shirts, T-shirts, jeans, trousers, ethnic wear and men's accessories from Brand Hub.",
+      "Shop shirts, T-shirts, jeans, trousers and men's accessories from Brand Hub.",
     images: ["/brand-hub-logo.png"],
   },
   robots: { index: true, follow: true },
@@ -81,7 +81,7 @@ const jsonLd = {
   },
   image: `${siteUrl}/brand-hub-logo.png`,
   description:
-    "Trusted men's clothing store in Ghazipur, Uttar Pradesh, offering shirts, T-shirts, jeans, trousers, ethnic wear and men's accessories.",
+    "Trusted men's clothing store in Ghazipur, Uttar Pradesh, offering shirts, T-shirts, jeans, trousers and men's accessories.",
   foundingDate: "2022",
   telephone: "+91-6394421220",
   email: "fa570040@gmail.com",

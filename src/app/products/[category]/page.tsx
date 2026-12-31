@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               {cat.name}
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{cat.name}</h1>
-            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/90">Explore men&apos;s clothing, including casual, formal, and ethnic wear for every occasion.</p>
+            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/90">Explore men&apos;s clothing, including casual and formal wear for every occasion.</p>
           </div>
         </div>
       </section>

@@ -23,7 +23,7 @@ export default function AboutPage() {
           <div className="mt-3 h-1 w-12 bg-accent" />
           <div className="mt-6 space-y-4 text-sm leading-7 text-gray-600 sm:text-base">
             <p><strong><span className="text-gray-900">Brand</span> <span className="text-accent">Hub</span></strong> is committed to bringing quality men&apos;s clothing, the latest fashion trends, and genuine products to our customers.</p>
-            <p>We started our journey in Ghazipur, Uttar Pradesh, with a commitment to providing quality men&apos;s clothing, the latest fashion trends, and genuine products at competitive prices. Today, we are proud to be a trusted destination for men&apos;s fashion, offering a wide range of shirts, T-shirts, jeans, trousers, formal wear, casual wear, ethnic wear, and more. We strive to serve every customer with quality products, affordable prices, honesty, and excellent service.</p>
+            <p>We started our journey in Ghazipur, Uttar Pradesh, with a commitment to providing quality men&apos;s clothing, the latest fashion trends, and genuine products at competitive prices. Today, we are proud to be a trusted destination for men&apos;s fashion, offering a wide range of shirts, T-shirts, jeans, trousers, formal wear, casual wear, and more. We strive to serve every customer with quality products, affordable prices, honesty, and excellent service.</p>
           </div>
         </div>
         <div className="relative h-64 overflow-hidden sm:h-80">
@@ -63,7 +63,7 @@ export default function AboutPage() {
               "Latest styles, quality fabrics & trusted brands",
               "Competitive prices & special offers",
               "Expert assistance & friendly customer support",
-              "Trendy casual, formal & ethnic wear",
+              "Trendy casual and formal wear",
               "Reliable service & customer satisfaction",
               "Wholesale and retail clothing options",
             ].map((item) => <li key={item} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-accent" size={18} /> <span>{item}</span></li>)}
